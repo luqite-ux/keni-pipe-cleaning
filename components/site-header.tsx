@@ -132,7 +132,7 @@ export function SiteHeader({ products, navStyle }: { products: Product[]; navSty
           </div>
         </div>
 
-        <ProductMegaMenu open={mega} products={products} onMouseEnter={openMega} />
+        <ProductMegaMenu open={mega} products={products} onMouseEnter={openMega} onClose={() => setMega(false)} />
       </div>
 
       <Sheet open={mobile} onOpenChange={setMobile}>

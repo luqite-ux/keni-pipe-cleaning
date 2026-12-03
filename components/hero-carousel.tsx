@@ -130,7 +130,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                     <p
                       style={isHeroFirst ? heroOverride?.eyebrowStyle : undefined}
                       data-hq-typo={isHeroFirst ? 'home.hero.eyebrow' : undefined}
-                      className={`hq-typo text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-primary' : 'text-cyan'}`}
+                      className={`hq-typo text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-[#0066B3]' : 'text-cyan'}`}
                     >
                       {s.eyebrow}
                     </p>
@@ -138,13 +138,13 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                       <h1
                         style={heroOverride?.titleStyle}
                         data-hq-typo="home.hero.title"
-                        className={`hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}
+                        className={`hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-[#0B1F33]' : 'text-white'}`}
                       >
                         {s.title}
                       </h1>
                     ) : (
                       <p
-                        className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}
+                        className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-[#0B1F33]' : 'text-white'}`}
                       >
                         {s.title}
                       </p>
@@ -152,7 +152,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                     <p
                       style={isHeroFirst ? heroOverride?.bodyStyle : undefined}
                       data-hq-typo={isHeroFirst ? 'home.hero.body' : undefined}
-                      className={`hq-typo text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-navy/85' : 'text-slate-200'}`}
+                      className={`hq-typo text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-[#0B1F33]/90' : 'text-slate-200'}`}
                     >
                       {s.text}
                     </p>

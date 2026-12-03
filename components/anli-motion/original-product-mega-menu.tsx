@@ -8,16 +8,21 @@ export function ProductMegaMenu({
   open,
   products,
   onMouseEnter,
+  onClose,
 }: {
   open: boolean
   products: Product[]
   onMouseEnter: () => void
+  onClose?: () => void
 }) {
   return (
     <div
       id="mega-menu"
       data-anli-component="original-product-mega-menu"
       onMouseEnter={onMouseEnter}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest('a')) onClose?.()
+      }}
       className={`absolute inset-x-0 top-full hidden border-b border-border bg-white shadow-[0_24px_40px_-24px_rgba(11,31,51,0.35)] transition-all duration-200 xl:block ${open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-2 opacity-0'}`}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-4 gap-4 px-8 py-6">
