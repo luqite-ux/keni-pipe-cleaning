@@ -49,8 +49,23 @@ export function ProductMegaMenu({
         ))}
       </div>
       <div className="border-t border-border bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-3 text-sm">
-          <span className="text-muted-foreground">Four machine series for inner-wall and outer-wall cleaning</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-8 py-3 text-sm">
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/products?category=steel-pipe-inner-wall-cleaning-equipment"
+              tabIndex={open ? 0 : -1}
+              className="font-semibold text-navy transition-colors hover:text-primary"
+            >
+              Inner-Wall Cleaning
+            </Link>
+            <Link
+              href="/products?category=steel-pipe-outer-wall-cleaning-equipment"
+              tabIndex={open ? 0 : -1}
+              className="font-semibold text-navy transition-colors hover:text-primary"
+            >
+              Outer-Wall Cleaning
+            </Link>
+          </div>
           <Link
             href="/products"
             tabIndex={open ? 0 : -1}

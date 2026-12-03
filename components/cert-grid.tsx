@@ -14,7 +14,7 @@ export function CertGrid({ compact = false }: { compact?: boolean }) {
 
   return (
     <CertificateRailSection>
-      <ul className={`grid gap-4 sm:grid-cols-2 ${compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+      <ul id="sec-certifications" className={`grid gap-4 sm:grid-cols-2 ${compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {CERTS.map((c, i) => {
           const Icon = ICONS[i % ICONS.length]
           return (

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageHero } from '@/components/page-hero'
 import { ProductCard } from '@/components/product-card'
 import { Reveal } from '@/components/reveal'
@@ -11,13 +12,25 @@ export const metadata: Metadata = {
   description: 'KNG-RB-120, KNG-GC, KNN6-35 and KNWZ6-45 inner-wall and outer-wall pipe cleaning machines with full specifications.',
 }
 
-export default async function ProductsPage() {
+const CATEGORY_ALIASES: Record<string, string> = {
+  'steel-pipe-inner-wall-cleaning-equipment': 'inner-wall-cleaning',
+  'steel-pipe-outer-wall-cleaning-equipment': 'outer-wall-cleaning',
+}
+
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ category?: string }>
+}) {
+  const sp = (await searchParams) ?? {}
+  const activeParam = sp.category?.trim() || ''
+  const resolvedSlug = CATEGORY_ALIASES[activeParam] || activeParam
   const [categories, products] = await Promise.all([
     getBackendCategories('en'),
     getBackendProducts('en'),
   ])
 
-  const groups = categories.length > 0
+  const allGroups = categories.length > 0
     ? categories
     : Array.from(new Set(products.map((p) => p.category))).map((name, sortOrder) => ({
         slug: name.toLowerCase().replace(/\s+/g, '-'),
@@ -27,11 +40,42 @@ export default async function ProductsPage() {
         sortOrder,
       }))
 
+  const groups = resolvedSlug
+    ? allGroups.filter(
+        (cat) =>
+          cat.slug === resolvedSlug ||
+          cat.slug === activeParam ||
+          cat.name.toLowerCase().replace(/\s+/g, '-') === activeParam,
+      )
+    : allGroups
+
+  const displayGroups = groups.length > 0 ? groups : allGroups
+
   return (
     <>
       <PageHero crumb="Products" eyebrow="Equipment" title="Pipe cleaning machines for inner and outer walls" text="Every machine ships with a minimum order of one set. Add several systems to the quote basket for a single multi-system request." />
-      <div className="mx-auto flex max-w-7xl flex-col gap-16 px-4 py-16 lg:px-8">
-        {groups.map((cat) => {
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-12 lg:px-8 lg:py-16">
+        <nav aria-label="Equipment categories" className="flex flex-wrap gap-2">
+          <Link
+            href="/products"
+            className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${!resolvedSlug ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-navy hover:border-primary'}`}
+          >
+            All Equipment
+          </Link>
+          <Link
+            href="/products?category=steel-pipe-inner-wall-cleaning-equipment"
+            className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${resolvedSlug === 'inner-wall-cleaning' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-navy hover:border-primary'}`}
+          >
+            Inner-Wall Cleaning
+          </Link>
+          <Link
+            href="/products?category=steel-pipe-outer-wall-cleaning-equipment"
+            className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${resolvedSlug === 'outer-wall-cleaning' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-navy hover:border-primary'}`}
+          >
+            Outer-Wall Cleaning
+          </Link>
+        </nav>
+        {displayGroups.map((cat) => {
           const items = products.filter((p) => p.categorySlug === cat.slug || p.category === cat.name)
           return (
             <section key={cat.slug} aria-labelledby={cat.slug}>

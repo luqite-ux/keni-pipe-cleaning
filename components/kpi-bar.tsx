@@ -30,7 +30,7 @@ function CountUp({ to, active }: { to: number; active: boolean }) {
 export function KpiBar() {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
   return (
-    <section aria-label="Key figures" className="bg-navy text-white">
+    <section id="sec-kpi-strip" aria-label="Key figures" className="bg-navy text-white">
       <CounterMotionSection>
         <div ref={ref} className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-5 lg:px-8">
           {KPIS.map((k) => (

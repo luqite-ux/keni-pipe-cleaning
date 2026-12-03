@@ -28,7 +28,7 @@ export function TubeMatcher({ products }: { products: Product[] }) {
 
   return (
     <CategoryHoverMotion>
-    <div className="grid gap-8 rounded-xl border border-border bg-white p-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:p-8">
+    <div id="sec-categories" className="grid gap-8 rounded-xl border border-border bg-white p-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:p-8">
       <div className="flex flex-col gap-6">
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-sm font-bold text-navy">Surface to clean</legend>

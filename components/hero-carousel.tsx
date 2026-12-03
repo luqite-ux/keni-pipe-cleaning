@@ -75,6 +75,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
   return (
     <HeroMotionWrapper>
       <section
+        id="sec-hero"
         aria-roledescription="carousel"
         aria-label="Featured equipment"
         className="relative isolate overflow-hidden bg-navy"

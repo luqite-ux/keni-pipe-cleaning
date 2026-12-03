@@ -23,7 +23,7 @@ export function FacilityChapters() {
 
   return (
     <FacilityScrollSection>
-    <div className="grid gap-10 lg:grid-cols-2">
+    <div id="sec-facility-gallery" className="grid gap-10 lg:grid-cols-2">
       <div className="relative hidden lg:block">
         <div className="sticky top-32 overflow-hidden rounded-xl border border-border bg-white">
           <div className="relative aspect-[4/3]">

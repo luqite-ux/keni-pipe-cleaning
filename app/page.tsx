@@ -71,7 +71,7 @@ export default async function HomePage() {
         <TubeMatcher products={products} />
       </section>
 
-      <section className="border-y border-border bg-white">
+      <section id="sec-featured-systems" className="border-y border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <SectionHead
@@ -108,7 +108,7 @@ export default async function HomePage() {
         <EngineeringBento />
       </section>
 
-      <section className="bg-navy text-white">
+      <section id="sec-applications" className="bg-navy text-white">
         <ScrollRevealSection>
           <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
             <SectionHead eyebrow="Industries" title="Built for tubing where cleanliness decides the outcome" className="[&_h2]:text-white [&_p]:text-slate-300" />
@@ -134,7 +134,7 @@ export default async function HomePage() {
         <CertGrid compact />
       </section>
 
-      <section className="border-y border-border bg-white">
+      <section id="sec-featured-systems" className="border-y border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
           <SectionHead eyebrow="Inside the plant" title="Seven bays across 600 m² in Zhenhai, Ningbo" text="Scroll through the real workshop where each KNG machine is machined, assembled and tested." />
           <FacilityChapters />

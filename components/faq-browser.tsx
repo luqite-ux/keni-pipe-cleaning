@@ -12,7 +12,7 @@ export function FaqBrowser({ limit }: { limit?: number }) {
 
   return (
     <GroupedFaqSection>
-    <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
+    <div id="sec-grouped-faq" className="grid gap-8 lg:grid-cols-[16rem_1fr]">
       <div role="tablist" aria-label="FAQ categories" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
         {FAQ_CATEGORIES.map((c) => (
           <button

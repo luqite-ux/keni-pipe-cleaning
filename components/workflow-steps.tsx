@@ -8,7 +8,7 @@ export function WorkflowSteps() {
   const { ref, seen } = useInView<HTMLOListElement>(0.25)
   return (
     <ProcessScrollSection>
-      <ol ref={ref} className="relative grid gap-6 md:grid-cols-4">
+      <ol id="sec-cooperation-process" ref={ref} className="relative grid gap-6 md:grid-cols-4">
         <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-0.5 bg-border md:block">
           <span className="block h-full bg-primary transition-[width] duration-[2000ms] ease-out" style={{ width: seen ? '100%' : '0%' }} />
         </span>

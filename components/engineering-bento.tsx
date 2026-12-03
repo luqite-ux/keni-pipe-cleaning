@@ -10,7 +10,7 @@ const card =
 export function EngineeringBento() {
   return (
     <WhyUsBentoSection>
-    <div className="grid auto-rows-[minmax(0,auto)] gap-4 md:grid-cols-6">
+    <div id="sec-why-us-bento" className="grid auto-rows-[minmax(0,auto)] gap-4 md:grid-cols-6">
       <Reveal className={`${card} md:col-span-3 md:row-span-2`}>
         <div className="relative h-64 overflow-hidden md:h-80">
           <img src={IMG.banner1} alt="Flexible shaft brush drive in a precision cleaning machine" width={1200} height={800} loading="lazy" className="h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-105" />
