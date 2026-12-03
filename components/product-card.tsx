@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowUpRight, Check, Plus } from 'lucide-react'
-import type { Product } from '@/lib/site'
+import type { Product } from '@/lib/types'
 import { useQuote } from '@/components/quote-provider'
 
 export function AddToQuote({ product, className = '' }: { product: Product; className?: string }) {
@@ -27,6 +27,9 @@ export function ProductCard({ product }: { product: Product }) {
         <img
           src={product.image}
           alt={`${product.code} ${product.name}`}
+          width={800}
+          height={600}
+          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 rounded bg-navy px-2 py-1 text-[11px] font-bold uppercase tracking-widest text-white">

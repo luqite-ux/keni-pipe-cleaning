@@ -13,7 +13,7 @@ export function EngineeringBento() {
     <div className="grid auto-rows-[minmax(0,auto)] gap-4 md:grid-cols-6">
       <Reveal className={`${card} md:col-span-3 md:row-span-2`}>
         <div className="relative h-64 overflow-hidden md:h-80">
-          <img src={IMG.banner1} alt="Flexible shaft brush drive in a precision cleaning machine" className="h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-105" />
+          <img src={IMG.banner1} alt="Flexible shaft brush drive in a precision cleaning machine" width={1200} height={800} loading="lazy" className="h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent" aria-hidden="true" />
           <span className="absolute bottom-4 left-5 rounded bg-primary px-2 py-1 text-xs font-bold uppercase tracking-widest text-white">FSB</span>
         </div>
@@ -30,7 +30,7 @@ export function EngineeringBento() {
 
       <Reveal delay={80} className={`${card} md:col-span-3`}>
         <div className="flex h-full flex-col gap-3 p-6 sm:flex-row sm:items-center">
-          <img src={IMG.banner2} alt="Yellow polymer sponge balls beside coiled tube" className="h-40 w-full rounded-lg object-cover object-[10%_80%] sm:h-44 sm:w-44" />
+          <img src={IMG.banner2} alt="Yellow polymer sponge balls beside coiled tube" width={352} height={352} loading="lazy" className="h-40 w-full rounded-lg object-cover object-[10%_80%] sm:h-44 sm:w-44" />
           <div className="flex flex-col gap-2">
             <span className="w-fit rounded bg-navy px-2 py-1 text-xs font-bold uppercase tracking-widest text-white">GC · PIG</span>
             <h3 className="font-display text-xl font-extrabold text-navy">Sponge Pigging</h3>
@@ -75,7 +75,7 @@ export function EngineeringBento() {
 
       <Reveal delay={100} className={`${card} md:col-span-4`}>
         <div className="grid h-full gap-0 sm:grid-cols-[1fr_1.2fr]">
-          <img src={IMG.assembly} alt="Assembly bay with control cabinets, tanks and packed components" className="h-48 w-full object-cover sm:h-full" />
+          <img src={IMG.assembly} alt="Assembly bay with control cabinets, tanks and packed components" width={800} height={600} loading="lazy" className="h-48 w-full object-cover sm:h-full" />
           <div className="flex flex-col gap-3 p-6">
             <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-primary">
               <FlaskConical className="h-6 w-6" aria-hidden="true" />

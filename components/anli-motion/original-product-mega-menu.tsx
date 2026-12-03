@@ -2,13 +2,15 @@
 
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { PRODUCTS } from '@/lib/site'
+import type { Product } from '@/lib/types'
 
 export function ProductMegaMenu({
   open,
+  products,
   onMouseEnter,
 }: {
   open: boolean
+  products: Product[]
   onMouseEnter: () => void
 }) {
   return (
@@ -19,7 +21,7 @@ export function ProductMegaMenu({
       className={`absolute inset-x-0 top-full hidden border-b border-border bg-white shadow-[0_24px_40px_-24px_rgba(11,31,51,0.35)] transition-all duration-200 xl:block ${open ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-2 opacity-0'}`}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-4 gap-4 px-8 py-6">
-        {PRODUCTS.map((p) => (
+        {products.map((p) => (
           <Link
             key={p.slug}
             href={`/products/${p.slug}`}
@@ -30,6 +32,9 @@ export function ProductMegaMenu({
               <img
                 src={p.image}
                 alt={`${p.code} ${p.name}`}
+                width={400}
+                height={300}
+                loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>

@@ -1,35 +1,75 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { Check } from 'lucide-react'
-import { PRODUCTS, getProduct } from '@/lib/site'
+import { getBackendProductBySlug, getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
+import { buildB2BProductSchema, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { adapterConfig, loadEntryRedirect } from '@/lib/site-content/site-content'
 import { PageHero } from '@/components/page-hero'
 import { AddToQuote, ProductCard } from '@/components/product-card'
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }))
+export const revalidate = 60
+export const dynamicParams = true
+
+export async function generateStaticParams() {
+  const products = await getBackendProducts('en')
+  return products.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const p = getProduct(slug)
+  const p = await getBackendProductBySlug(slug, 'en')
   if (!p) return {}
-  return { title: `${p.code} ${p.name}`, description: p.short }
+  return { title: p.seoTitle || `${p.code} ${p.name}`, description: p.seoDescription || p.short }
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const p = getProduct(slug)
-  if (!p) notFound()
-  const related = PRODUCTS.filter((x) => x.slug !== p.slug).slice(0, 3)
+  const p = await getBackendProductBySlug(slug, 'en')
+  if (!p) {
+    let target: string | null = null
+    try {
+      target = await loadEntryRedirect(adapterConfig(), 'product', slug)
+    } catch {
+      target = null
+    }
+    if (target && target !== slug) redirect(`/products/${target}`)
+    notFound()
+  }
+  const [allProducts, tenant] = await Promise.all([
+    getBackendProducts('en'),
+    getTenantSiteData('en'),
+  ])
+  const related = allProducts.filter((x) => x.slug !== p.slug).slice(0, 3)
+  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const baseUrl = host.startsWith('http') ? host.replace(/\/+$/, '') : `https://${host}`
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', url: `${baseUrl}/` },
+    { name: 'Products', url: `${baseUrl}/products` },
+    { name: p.code, url: `${baseUrl}/products/${p.slug}` },
+  ])
+  const productSchema = buildB2BProductSchema({
+    name: `${p.code} ${p.name}`,
+    sku: p.code,
+    url: `${baseUrl}/products/${p.slug}`,
+    image: p.image,
+    brandName: tenant.brandName,
+    manufacturerName: tenant.legalName,
+    description: p.short,
+    category: p.category,
+    additionalProperty: p.specs.map(([name, value]) => ({ name, value })),
+  })
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(productSchema) }} />
       <PageHero crumb={p.code} eyebrow={p.category} title={`${p.code} ${p.name}`} text={p.short} />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2 lg:px-8">
         <div className="flex flex-col gap-4">
           <div className="overflow-hidden rounded-xl border border-border bg-white">
-            <img src={p.image} alt={`${p.code} ${p.name}`} className="aspect-[4/3] w-full object-cover" />
+            <img src={p.image} alt={`${p.code} ${p.name}`} width={1200} height={900} loading="eager" fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
           </div>
           <p className="text-xs text-muted-foreground">Representative image. Configuration is confirmed against your tube specification.</p>
           <ul className="flex flex-wrap gap-2">

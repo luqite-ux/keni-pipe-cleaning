@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
 export function PageHero({ eyebrow, title, text, crumb }: { eyebrow: string; title: string; text?: string; crumb: string }) {
@@ -20,12 +21,46 @@ export function PageHero({ eyebrow, title, text, crumb }: { eyebrow: string; tit
   )
 }
 
-export function SectionHead({ eyebrow, title, text, className = '' }: { eyebrow: string; title: string; text?: string; className?: string }) {
+export function SectionHead({
+  eyebrow,
+  title,
+  text,
+  className = '',
+  eyebrowStyle,
+  headingStyle,
+  textStyle,
+  typoPrefix,
+}: {
+  eyebrow: string
+  title: string
+  text?: string
+  className?: string
+  eyebrowStyle?: CSSProperties
+  headingStyle?: CSSProperties
+  textStyle?: CSSProperties
+  typoPrefix?: string
+}) {
   return (
     <div className={`mb-10 flex max-w-2xl flex-col gap-3 ${className}`}>
-      <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">{eyebrow}</p>
-      <h2 className="text-balance font-display text-3xl font-extrabold text-navy sm:text-4xl">{title}</h2>
-      {text && <p className="text-pretty leading-relaxed text-muted-foreground">{text}</p>}
+      <p style={eyebrowStyle} className="hq-typo text-xs font-bold uppercase tracking-[0.25em] text-primary">
+        {eyebrow}
+      </p>
+      <h2
+        style={headingStyle}
+        data-hq-typo={typoPrefix ? `${typoPrefix}.heading` : undefined}
+        className="hq-typo text-balance font-display text-3xl font-extrabold text-navy sm:text-4xl"
+      >
+        {title}
+      </h2>
+      {text && (
+        <p
+          style={textStyle}
+          data-hq-typo={typoPrefix ? `${typoPrefix}.description` : undefined}
+          className="hq-typo text-pretty leading-relaxed text-muted-foreground"
+        >
+          {text}
+        </p>
+      )}
     </div>
   )
 }

@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { WorkflowSteps } from '@/components/workflow-steps'
-import { INDUSTRIES, getProduct } from '@/lib/site'
+import { INDUSTRIES } from '@/lib/site'
+import { getBackendProducts } from '@/lib/data-backend'
 
 export const metadata: Metadata = {
   title: 'Solutions',
@@ -17,7 +18,11 @@ const SCENARIOS = [
   { title: 'In-line outer-wall wash and dry', text: 'A KNWZ6-45 installed after drawing or finishing washes with pure hot water and dries with a two-stage air knife.', slug: 'knwz6-45' },
 ]
 
-export default function SolutionsPage() {
+export const revalidate = 60
+
+export default async function SolutionsPage() {
+  const products = await getBackendProducts('en')
+  const getProduct = (slug: string) => products.find((p) => p.slug === slug)
   return (
     <>
       <PageHero crumb="Solutions" eyebrow="Applications" title="Cleaning solutions by industry and process" text="Application configurations derived from verified equipment performance across semiconductor, aerospace, hydraulic, and specialty alloy tubing." />

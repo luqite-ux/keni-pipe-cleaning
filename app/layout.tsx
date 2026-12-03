@@ -4,6 +4,11 @@ import './globals.css'
 import { QuoteProvider } from '@/components/quote-provider'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { AnalyticsListener } from '@/components/analytics-listener'
+import { getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
+import { getSiteContent } from '@/lib/site-content/site-content'
+import { findModule, typoStyle } from '@/lib/site-content/display'
+import { buildOrganizationAndWebsiteSchema, serializeJsonLd } from '@/lib/seo-schema'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const archivo = Archivo({
@@ -31,6 +36,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    'max-image-preview': 'large',
     googleBot: {
       index: true,
       follow: true,
@@ -45,24 +51,50 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [tenant, products, snapshot] = await Promise.all([
+    getTenantSiteData('en'),
+    getBackendProducts('en'),
+    getSiteContent('en'),
+  ])
+  const headerMod = findModule(snapshot, '/', 'header')
+  const navStyle = typoStyle(headerMod?.styles, 'nav_item')
+  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const baseUrl = host.startsWith('http') ? host.replace(/\/+$/, '') : `https://${host}`
+  const orgSchema = buildOrganizationAndWebsiteSchema({
+    siteUrl: baseUrl,
+    legalName: tenant.legalName,
+    brandName: tenant.brandName,
+    logoUrl: tenant.logoUrl,
+    email: tenant.contactEmail,
+    telephone: tenant.contactPhone,
+    address: {
+      streetAddress: tenant.address,
+      addressLocality: 'Ningbo',
+      addressRegion: 'Zhejiang',
+      addressCountry: 'CN',
+    },
+  })
+
   return (
     <html lang="en" className="bg-background">
       <body className={`${inter.variable} ${archivo.variable} font-sans antialiased`}>
-        <QuoteProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgSchema) }} />
+        <QuoteProvider products={products}>
+          <AnalyticsListener />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
           >
             Skip to content
           </a>
-          <SiteHeader />
+          <SiteHeader products={products} navStyle={navStyle} />
           <main id="main">{children}</main>
-          <SiteFooter />
+          <SiteFooter products={products} />
         </QuoteProvider>
         {process.env.NEXT_PUBLIC_TENANT_ID ? (
           <script

@@ -1,0 +1,95 @@
+{
+  "pages": {
+    "home": {
+      "order": ["header", "hero", "families", "seo"],
+      "modules": {
+        "header": {
+          "hidden": false,
+          "values": {
+            "nav_item": {
+              "en": "Products"
+            }
+          },
+          "styles": {
+            "nav_item": {
+              "fontFamily": "site-sans",
+              "fontWeight": 600,
+              "fontSizeDesktop": 14,
+              "fontSizeMobile": 14
+            }
+          }
+        },
+        "hero": {
+          "hidden": false,
+          "values": {
+            "eyebrow": {
+              "en": "Inner-wall cleaning"
+            },
+            "title": {
+              "en": "Brush-clean bores from φ6 to φ120 mm"
+            },
+            "body": {
+              "en": "Physical brush abrasion replaces acid pickling on straight tube up to 60 m, with variable-frequency speed control."
+            }
+          },
+          "styles": {
+            "eyebrow": {
+              "fontFamily": "site-sans",
+              "fontWeight": 700,
+              "fontSizeDesktop": 12,
+              "fontSizeMobile": 12
+            },
+            "title": {
+              "fontFamily": "site-display",
+              "fontWeight": 800,
+              "fontSizeDesktop": 60,
+              "fontSizeMobile": 30
+            },
+            "body": {
+              "fontFamily": "site-sans",
+              "fontWeight": 400,
+              "fontSizeDesktop": 18,
+              "fontSizeMobile": 14
+            }
+          }
+        },
+        "families": {
+          "hidden": false,
+          "values": {
+            "heading": {
+              "en": "Four series. Inner wall and outer wall."
+            },
+            "description": {
+              "en": "Core inner-wall brush cleaning, sponge pigging and outer-wall hot-water jet equipment for seamless and welded metal tubing."
+            }
+          },
+          "styles": {
+            "heading": {
+              "fontFamily": "site-display",
+              "fontWeight": 800,
+              "fontSizeDesktop": 36,
+              "fontSizeMobile": 30
+            },
+            "description": {
+              "fontFamily": "site-sans",
+              "fontWeight": 400,
+              "fontSizeDesktop": 16,
+              "fontSizeMobile": 16
+            }
+          }
+        },
+        "seo": {
+          "hidden": false,
+          "values": {
+            "title": {
+              "en": "Precision Metal Pipe Inner-Wall & Outer-Wall Cleaning Machines"
+            },
+            "description": {
+              "en": "Ningbo Keni Pipe Cleaning Technology Co., Ltd. (KNG) manufactures precision metal pipe inner-wall and outer-wall cleaning equipment in Ningbo, China."
+            }
+          }
+        }
+      }
+    }
+  }
+}

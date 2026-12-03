@@ -103,6 +103,16 @@
   transform: none;
 }
 
+.hq-typo[style*='--hq-font-size-mobile'] {
+  font-size: var(--hq-font-size-mobile) !important;
+}
+
+@media (min-width: 768px) {
+  .hq-typo[style*='--hq-font-size-desktop'] {
+    font-size: var(--hq-font-size-desktop) !important;
+  }
+}
+
 .blueprint-grid {
   background-image:
     linear-gradient(to right, rgba(2, 132, 199, 0.12) 1px, transparent 1px),

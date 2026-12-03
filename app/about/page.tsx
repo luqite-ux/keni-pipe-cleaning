@@ -38,8 +38,8 @@ export default function AboutPage() {
           </ul>
         </div>
         <div className="grid gap-4">
-          <img src={IMG.gate} alt="Plant entrance at Xiepu Town" className="aspect-[16/10] w-full rounded-xl border border-border object-cover" />
-          <img src={IMG.assembly} alt="Assembly bay with control cabinets and packed parts" className="aspect-[16/10] w-full rounded-xl border border-border object-cover" />
+          <img src={IMG.gate} alt="Plant entrance at Xiepu Town" width={1200} height={750} loading="lazy" className="aspect-[16/10] w-full rounded-xl border border-border object-cover" />
+          <img src={IMG.assembly} alt="Assembly bay with control cabinets and packed parts" width={1200} height={750} loading="lazy" className="aspect-[16/10] w-full rounded-xl border border-border object-cover" />
         </div>
       </section>
     </>

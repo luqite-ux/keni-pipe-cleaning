@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { PRODUCTS } from '@/lib/site'
+import type { Product } from '@/lib/types'
 import { InquiryForm } from '@/components/inquiry-form'
 
 type QuoteCtx = {
@@ -24,7 +24,7 @@ export function useQuote() {
   return c
 }
 
-export function QuoteProvider({ children }: { children: React.ReactNode }) {
+export function QuoteProvider({ children, products }: { children: React.ReactNode; products: Product[] }) {
   const [items, setItems] = useState<string[]>([])
   const [open, setOpen] = useState(false)
 
@@ -41,7 +41,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     [items, add, remove, has, clear, open],
   )
 
-  const selected = PRODUCTS.filter((p) => items.includes(p.slug))
+  const selected = products.filter((p) => items.includes(p.slug))
 
   return (
     <Ctx.Provider value={value}>
@@ -63,7 +63,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
               <ul className="flex flex-col gap-3">
                 {selected.map((p) => (
                   <li key={p.slug} className="flex items-center gap-3 rounded-md border border-border bg-white p-2">
-                    <img src={p.image} alt="" className="h-14 w-14 rounded object-cover" />
+                    <img src={p.image} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 rounded object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-sm font-bold text-navy">{p.code}</p>
                       <p className="truncate text-xs text-muted-foreground">{p.tags.slice(0, 2).join(' · ')}</p>

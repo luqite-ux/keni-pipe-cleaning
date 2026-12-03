@@ -1,13 +1,14 @@
 import Link from 'next/link'
-import { COMPANY, IMG, NAV, PRODUCTS } from '@/lib/site'
+import { COMPANY, IMG, NAV } from '@/lib/site'
+import type { Product } from '@/lib/types'
 
-export function SiteFooter() {
+export function SiteFooter({ products }: { products: Product[] }) {
   return (
     <footer className="bg-navy text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="flex flex-col gap-4">
           <Link href="/" aria-label="KNG Precision Pipe Cleaning, home" className="self-start">
-            <img src={IMG.logoLight} alt="KNG Precision Pipe Cleaning" className="h-10 w-auto object-contain" />
+            <img src={IMG.logoLight} alt="KNG Precision Pipe Cleaning" width={188} height={40} loading="lazy" className="h-10 w-auto object-contain" />
           </Link>
           <p className="text-sm leading-relaxed">
             Specialist manufacturer of precision metal pipe inner-wall and outer-wall cleaning equipment, established 2014.
@@ -16,7 +17,7 @@ export function SiteFooter() {
         <nav aria-label="Footer products">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-white">Equipment</h2>
           <ul className="flex flex-col gap-2 text-sm">
-            {PRODUCTS.map((p) => (
+            {products.map((p) => (
               <li key={p.slug}>
                 <Link href={`/products/${p.slug}`} className="transition-colors hover:text-cyan">
                   {p.code}

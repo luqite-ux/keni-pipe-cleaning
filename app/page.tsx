@@ -14,12 +14,52 @@ import { SectionHead } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { ProductCardsMotion } from '@/components/anli-motion/original-cards-motion'
 import { ScrollRevealSection } from '@/components/anli-motion/original-scroll-motion'
-import { COMPANY, INDUSTRIES, PRODUCTS } from '@/lib/site'
+import { COMPANY, INDUSTRIES } from '@/lib/site'
+import { getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
+import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
+import { findModule, readText, typoStyle } from '@/lib/site-content/display'
 
-export default function HomePage() {
+export const revalidate = 60
+
+export async function generateMetadata() {
+  return siteContentMetadata('/', 'en')
+}
+
+export default async function HomePage() {
+  const [products, tenant, snapshot] = await Promise.all([
+    getBackendProducts('en'),
+    getTenantSiteData('en'),
+    getSiteContent('en'),
+  ])
+  const heroMod = findModule(snapshot, '/', 'hero')
+  const featuredMod = findModule(snapshot, '/', 'families')
+  const featuredHeading = readText(featuredMod, 'heading', 'en', 'Four series. Inner wall and outer wall.')
+  const featuredDesc = readText(
+    featuredMod,
+    'description',
+    'en',
+    'Core inner-wall brush cleaning, sponge pigging and outer-wall hot-water jet equipment for seamless and welded metal tubing.',
+  )
+  const featuredStyle = typoStyle(featuredMod?.styles, 'heading')
+  const featuredDescStyle = typoStyle(featuredMod?.styles, 'description')
+
   return (
     <>
-      <HeroCarousel />
+      <HeroCarousel
+        heroOverride={{
+          eyebrow: readText(heroMod, 'eyebrow', 'en', 'Inner-wall cleaning'),
+          title: readText(heroMod, 'title', 'en', 'Brush-clean bores from φ6 to φ120 mm'),
+          body: readText(
+            heroMod,
+            'body',
+            'en',
+            'Physical brush abrasion replaces acid pickling on straight tube up to 60 m, with variable-frequency speed control.',
+          ),
+          eyebrowStyle: typoStyle(heroMod?.styles, 'eyebrow'),
+          titleStyle: typoStyle(heroMod?.styles, 'title'),
+          bodyStyle: typoStyle(heroMod?.styles, 'body'),
+        }}
+      />
       <KpiBar />
 
       <section className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
@@ -28,20 +68,28 @@ export default function HomePage() {
           title="Tell us your tube. We will match the machine."
           text="Choose the surface, form and diameter. The matcher lists KNG machines whose ranges cover your tube."
         />
-        <TubeMatcher />
+        <TubeMatcher products={products} />
       </section>
 
       <section className="border-y border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SectionHead className="mb-0" eyebrow="Featured equipment" title="Four series. Inner wall and outer wall." />
+            <SectionHead
+              className="mb-0"
+              eyebrow="Featured equipment"
+              title={featuredHeading}
+              text={featuredDesc}
+              headingStyle={featuredStyle}
+              textStyle={featuredDescStyle}
+              typoPrefix="home.families"
+            />
             <Link href="/products" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
               All products <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <ProductCardsMotion>
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {PRODUCTS.map((p, i) => (
+              {products.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 90}>
                   <ProductCard product={p} />
                 </Reveal>
@@ -121,8 +169,8 @@ export default function HomePage() {
             <a href={`tel:${COMPANY.mobiles[0].replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-cyan">
               <Phone className="h-5 w-5 text-cyan" aria-hidden="true" /> {COMPANY.mobiles.join(' / ')}
             </a>
-            <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-3 hover:text-cyan">
-              <Mail className="h-5 w-5 text-cyan" aria-hidden="true" /> {COMPANY.email}
+            <a href={`mailto:${tenant.contactEmail}`} className="flex items-center gap-3 hover:text-cyan">
+              <Mail className="h-5 w-5 text-cyan" aria-hidden="true" /> {tenant.contactEmail}
             </a>
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-white p-5 text-foreground sm:p-6">

@@ -1,0 +1,6 @@
+{
+  "domain": "keni-pipe-cleaning.vercel.app",
+  "adapterVersion": "1",
+  "capabilities": ["preview"],
+  "modules": ["home.header", "home.hero", "home.families", "home.seo"]
+}

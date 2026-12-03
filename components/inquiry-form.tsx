@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Spinner } from '@/components/ui/spinner'
-import { Captcha } from '@/components/captcha'
+import { InquiryCaptchaField } from '@/components/inquiry-captcha-field'
+import { trackConversionEvent } from '@/lib/analytics-events'
 
 const field =
   'h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-foreground outline-none transition-colors placeholder:text-slate-400 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/40'
@@ -20,31 +21,41 @@ export function InquiryForm({
   compact?: boolean
 }) {
   const router = useRouter()
-  const [captchaOk, setCaptchaOk] = useState(false)
+  const pathname = usePathname()
+  const [refreshKey, setRefreshKey] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError('')
-    if (!captchaOk) {
-      setError('Please enter the four security characters correctly.')
-      return
-    }
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
     setBusy(true)
     try {
-      const res = await fetch('/api/inquiry', {
+      const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, machines: items }),
+        body: JSON.stringify({
+          ...data,
+          machines: items,
+          source_page: pathname || '/',
+        }),
       })
-      if (!res.ok) throw new Error('failed')
+      const payload = (await res.json().catch(() => ({}))) as { error?: string }
+      if (!res.ok) {
+        setError(payload.error || 'Submission failed. Please verify the security code and retry.')
+        setRefreshKey((k) => k + 1)
+        return
+      }
+      trackConversionEvent('generate_lead', { source_page: pathname || '/' })
+      form.reset()
+      setRefreshKey((k) => k + 1)
       onSent?.()
       router.push('/thank-you')
     } catch {
       setError('Sorry, your request could not be sent. Please email nbkeni@163.com instead.')
+      setRefreshKey((k) => k + 1)
     } finally {
       setBusy(false)
     }
@@ -98,7 +109,7 @@ export function InquiryForm({
           className={`${field} h-auto py-2`}
         />
       </div>
-      <Captcha onValidChange={setCaptchaOk} />
+      <InquiryCaptchaField idPrefix={idPrefix} refreshKey={refreshKey} />
       {error && (
         <p role="alert" className="text-sm font-medium text-destructive">
           {error}

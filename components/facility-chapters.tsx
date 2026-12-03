@@ -32,6 +32,9 @@ export function FacilityChapters() {
                 key={b.title}
                 src={b.image}
                 alt={b.title}
+                width={1000}
+                height={750}
+                loading="lazy"
                 className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${i === active ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
               />
             ))}
@@ -58,7 +61,7 @@ export function FacilityChapters() {
             }}
             className={`flex flex-col gap-3 rounded-xl border bg-white p-5 transition-all duration-500 lg:min-h-[10rem] ${i === active ? 'border-primary lg:translate-x-2' : 'border-border lg:opacity-60'}`}
           >
-            <img src={b.image} alt={b.title} className="aspect-[16/10] w-full rounded-lg object-cover lg:hidden" />
+            <img src={b.image} alt={b.title} width={800} height={500} loading="lazy" className="aspect-[16/10] w-full rounded-lg object-cover lg:hidden" />
             <p className="text-xs font-bold uppercase tracking-widest text-primary">Bay {i + 1}</p>
             <h3 className="font-display text-xl font-extrabold text-navy">{b.title}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">{b.text}</p>

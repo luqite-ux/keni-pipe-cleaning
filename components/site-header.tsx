@@ -1,15 +1,17 @@
 'use client'
 
+import type { CSSProperties } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Mail, Menu, Phone, ShoppingBag } from 'lucide-react'
 import { COMPANY, IMG, NAV } from '@/lib/site'
+import type { Product } from '@/lib/types'
 import { useQuote } from '@/components/quote-provider'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from '@/components/ui/sheet'
 import { ProductMegaMenu } from '@/components/anli-motion/original-product-mega-menu'
 
-export function SiteHeader() {
+export function SiteHeader({ products, navStyle }: { products: Product[]; navStyle?: CSSProperties }) {
   const pathname = usePathname()
   const { items, setOpen } = useQuote()
   const [mega, setMega] = useState(false)
@@ -64,7 +66,7 @@ export function SiteHeader() {
       <div className="border-b border-border bg-white/95 backdrop-blur" onMouseLeave={closeMega}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:px-8">
           <Link href="/" aria-label="KNG Precision Pipe Cleaning, home" className="shrink-0">
-            <img src={IMG.logoDark} alt="KNG Precision Pipe Cleaning" className="h-10 w-auto object-contain" />
+            <img src={IMG.logoDark} alt="KNG Precision Pipe Cleaning" width={188} height={40} loading="eager" className="h-10 w-auto object-contain" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
@@ -78,7 +80,9 @@ export function SiteHeader() {
                       aria-expanded={mega}
                       aria-controls="mega-menu"
                       onClick={toggleMegaByClick}
-                      className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring ${active || mega ? 'text-primary' : 'text-navy'}`}
+                      style={navStyle}
+                      data-hq-typo="home.header.nav_item"
+                      className={`hq-typo flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring ${active || mega ? 'text-primary' : 'text-navy'}`}
                     >
                       {n.label}
                       <ChevronDown className={`h-4 w-4 transition-transform ${mega ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -91,7 +95,9 @@ export function SiteHeader() {
                   key={n.href}
                   href={n.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary ${active ? 'text-primary' : 'text-navy'}`}
+                  style={navStyle}
+                  data-hq-typo="home.header.nav_item"
+                  className={`hq-typo relative rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary ${active ? 'text-primary' : 'text-navy'}`}
                 >
                   {n.label}
                   {active && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 bg-primary" aria-hidden="true" />}
@@ -126,7 +132,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <ProductMegaMenu open={mega} onMouseEnter={openMega} />
+        <ProductMegaMenu open={mega} products={products} onMouseEnter={openMega} />
       </div>
 
       <Sheet open={mobile} onOpenChange={setMobile}>
@@ -137,7 +143,7 @@ export function SiteHeader() {
           <nav aria-label="Mobile" className="flex flex-col p-2">
             {NAV.map((n) => (
               <SheetClose asChild key={n.href}>
-                <Link href={n.href} className="rounded-md px-3 py-3 text-base font-semibold text-navy hover:bg-white hover:text-primary">
+                <Link href={n.href} style={navStyle} data-hq-typo="home.header.nav_item" className="hq-typo rounded-md px-3 py-3 text-sm font-semibold text-navy hover:bg-white hover:text-primary">
                   {n.label}
                 </Link>
               </SheetClose>

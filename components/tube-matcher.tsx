@@ -2,26 +2,26 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { PRODUCTS } from '@/lib/site'
+import type { Product } from '@/lib/types'
 import { AddToQuote } from '@/components/product-card'
 import { CategoryHoverMotion } from '@/components/anli-motion/original-hover-motion'
 
 type Mode = 'inner' | 'outer'
 type Shape = 'straight' | 'coil'
 
-export function TubeMatcher() {
+export function TubeMatcher({ products }: { products: Product[] }) {
   const [mode, setMode] = useState<Mode>('inner')
   const [shape, setShape] = useState<Shape>('straight')
   const [size, setSize] = useState(20)
 
   const matches = useMemo(() => {
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       if (p.mode !== mode) return false
       if (size < p.bore[0] || size > p.bore[1]) return false
       if (mode === 'inner' && shape === 'coil' && !p.coil) return false
       return true
     })
-  }, [mode, shape, size])
+  }, [mode, products, shape, size])
 
   const seg = (active: boolean) =>
     `flex-1 rounded-md border px-3 py-2.5 text-sm font-semibold transition-colors ${active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-white text-navy hover:border-primary'}`
@@ -97,7 +97,7 @@ export function TubeMatcher() {
         )}
         {matches.map((p) => (
           <div key={p.slug} className="flex flex-col gap-4 rounded-lg border border-border bg-white p-4 transition-all hover:border-primary hover:shadow-lg sm:flex-row sm:items-center">
-            <img src={p.image} alt={`${p.code} machine`} className="h-32 w-full rounded-md object-cover sm:w-44" />
+            <img src={p.image} alt={`${p.code} machine`} width={352} height={256} loading="lazy" className="h-32 w-full rounded-md object-cover sm:w-44" />
             <div className="flex flex-1 flex-col gap-2">
               <h3 className="font-display text-xl font-extrabold text-navy">{p.code}</h3>
               <p className="text-sm text-muted-foreground">{p.short}</p>

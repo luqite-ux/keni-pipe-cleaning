@@ -1,10 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { IMG } from '@/lib/site'
 import { HeroMotionWrapper } from '@/components/anli-motion/original-hero-motion'
+
+export type HeroOverride = {
+  eyebrow?: string
+  title?: string
+  body?: string
+  eyebrowStyle?: CSSProperties
+  titleStyle?: CSSProperties
+  bodyStyle?: CSSProperties
+}
 
 const SLIDES = [
   {
@@ -36,9 +45,20 @@ const SLIDES = [
   },
 ]
 
-export function HeroCarousel() {
+export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } = {}) {
   const [i, setI] = useState(0)
   const [playing, setPlaying] = useState(true)
+
+  const slides = SLIDES.map((s, idx) =>
+    idx === 0 && heroOverride
+      ? {
+          ...s,
+          eyebrow: heroOverride.eyebrow || s.eyebrow,
+          title: heroOverride.title || s.title,
+          text: heroOverride.body || s.text,
+        }
+      : s,
+  )
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false)
@@ -60,9 +80,10 @@ export function HeroCarousel() {
         className="relative isolate overflow-hidden bg-navy"
       >
         <div className="relative sm:h-[38rem] lg:h-[44rem]">
-          {SLIDES.map((s, idx) => {
+          {slides.map((s, idx) => {
             const active = idx === i
             const light = s.tone === 'light'
+            const isHeroFirst = idx === 0
             return (
               <div
                 key={s.title}
@@ -78,6 +99,10 @@ export function HeroCarousel() {
                   <img
                     src={s.image}
                     alt=""
+                    width={1920}
+                    height={1080}
+                    loading="eager"
+                    fetchPriority={isHeroFirst ? 'high' : 'auto'}
                     className={`h-full w-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
                       s.side === 'left' ? 'sm:object-[75%_center]' : 'sm:object-[25%_center]'
                     } ${active ? 'sm:scale-105' : 'sm:scale-100'}`}
@@ -101,11 +126,35 @@ export function HeroCarousel() {
                   <div
                     className={`flex max-w-xl flex-col gap-4 sm:gap-5 ${s.side === 'right' ? 'sm:ml-auto sm:max-w-md lg:max-w-lg' : ''} ${active ? 'sm:animate-in sm:fade-in sm:slide-in-from-bottom-4 sm:duration-700' : ''}`}
                   >
-                    <p className={`text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-primary' : 'text-cyan'}`}>{s.eyebrow}</p>
-                    <h1 className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}>
-                      {s.title}
-                    </h1>
-                    <p className={`text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-navy/85' : 'text-slate-200'}`}>{s.text}</p>
+                    <p
+                      style={isHeroFirst ? heroOverride?.eyebrowStyle : undefined}
+                      data-hq-typo={isHeroFirst ? 'home.hero.eyebrow' : undefined}
+                      className={`hq-typo text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-primary' : 'text-cyan'}`}
+                    >
+                      {s.eyebrow}
+                    </p>
+                    {isHeroFirst ? (
+                      <h1
+                        style={heroOverride?.titleStyle}
+                        data-hq-typo="home.hero.title"
+                        className={`hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}
+                      >
+                        {s.title}
+                      </h1>
+                    ) : (
+                      <p
+                        className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}
+                      >
+                        {s.title}
+                      </p>
+                    )}
+                    <p
+                      style={isHeroFirst ? heroOverride?.bodyStyle : undefined}
+                      data-hq-typo={isHeroFirst ? 'home.hero.body' : undefined}
+                      className={`hq-typo text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-navy/85' : 'text-slate-200'}`}
+                    >
+                      {s.text}
+                    </p>
                     <div className="flex flex-wrap gap-3">
                       <Link
                         href={s.cta.href}

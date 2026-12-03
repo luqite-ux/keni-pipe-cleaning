@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "guardVersion": "1",
+  "publicStatusPath": "/api/public/service-status/",
+  "defaults": {
+    "serviceExpiryDate": null,
+    "enforcementEnabled": false
+  },
+  "failOpenScenarios": [
+    "query_failed",
+    "timeout",
+    "http_error",
+    "invalid_payload",
+    "unsupported_version"
+  ],
+  "excludedPaths": [
+    "/admin",
+    "/api",
+    "/_next",
+    "/favicon.ico",
+    "/service-expired",
+    "static-assets"
+  ],
+  "guardFiles": [
+    "lib/service-status.ts"
+  ],
+  "integrationFiles": [
+    "middleware.ts"
+  ],
+  "dependencyFiles": [
+    "lib/site-content/preview-protection.ts"
+  ],
+  "expiredPageFiles": [
+    "app/service-expired/page.tsx",
+    "components/service-expired-page.tsx"
+  ],
+  "publicRoutes": [
+    "/",
+    "/products",
+    "/products/kng-rb-120",
+    "/products/kng-gc",
+    "/products/knn6-35",
+    "/products/knwz6-45",
+    "/solutions",
+    "/capabilities",
+    "/certifications",
+    "/services",
+    "/about",
+    "/faq",
+    "/news",
+    "/contact",
+    "/privacy-policy"
+  ],
+  "identity": {
+    "taskId": "dca379c8-ed06-4bbb-9ca8-a6ea1c35e855",
+    "customerTenantId": "39d8d43f-fb7f-4151-8212-3b8a1ad7abcd",
+    "environmentId": "prj_gRzkjxP5suAYCCoAgznsdvkcxdtO",
+    "deploymentSha": null
+  },
+  "backendRegistration": null,
+  "productionVerification": null,
+  "testResourceCleanup": null
+}
