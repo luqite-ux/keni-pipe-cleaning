@@ -41,7 +41,6 @@ export async function loadSiteSnapshot(config: AdapterConfig, locale: string, pr
         body: JSON.stringify({ domain: config.domain, session: previewSession, locale }),
       })
     : await fetcher(`${endpoint(config)}?locale=${encodeURIComponent(locale)}`, {
-        cache: 'force-cache',
         next: { revalidate: 60, tags: ['site-content'] },
         redirect: 'error',
       })

@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     : ['site-content', 'products', 'categories', 'articles']
 
   for (const tag of tags) {
-    revalidateTag(tag, 'default')
+    revalidateTag(tag, { expire: 0 })
   }
 
   const paths = Array.isArray(body.paths) ? body.paths.filter((p): p is string => typeof p === 'string' && p.startsWith('/')) : []
