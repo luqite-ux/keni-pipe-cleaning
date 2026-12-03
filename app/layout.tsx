@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import { Archivo, Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { QuoteProvider } from '@/components/quote-provider'
 import { SiteHeader } from '@/components/site-header'
@@ -65,7 +64,12 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <SiteFooter />
         </QuoteProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NEXT_PUBLIC_TENANT_ID ? (
+          <script
+            async
+            src={`https://admin.globle-trade.com/api/public/analytics.js?tenantId=${encodeURIComponent(process.env.NEXT_PUBLIC_TENANT_ID)}`}
+          />
+        ) : null}
       </body>
     </html>
   )

@@ -53,14 +53,14 @@ export function InquiryForm({
   const id = (n: string) => `${idPrefix}-${n}`
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate={false}>
+    <form onSubmit={onSubmit} className="flex w-full min-w-0 flex-col gap-4" noValidate={false}>
       {items.length > 0 && (
         <p className="rounded-md border border-border bg-white p-3 text-sm text-foreground">
           <span className="font-semibold">Machines: </span>
           {items.join(', ')}
         </p>
       )}
-      <div className={compact ? 'grid gap-4' : 'grid gap-4 sm:grid-cols-2'}>
+      <div className={compact ? 'grid min-w-0 gap-4' : 'grid min-w-0 gap-4 sm:grid-cols-2'}>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={id('name')} className="text-sm font-medium">
             Name

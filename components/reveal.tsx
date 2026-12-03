@@ -34,7 +34,7 @@ export function Reveal({
   className?: string
   as?: 'div' | 'li' | 'section' | 'article'
 }) {
-  const { ref, seen } = useInView<HTMLElement>(0.12)
+  const { ref, seen } = useInView<HTMLElement>(0.05)
   return (
     <Tag
       ref={ref as never}

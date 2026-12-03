@@ -7,7 +7,8 @@
     "version": "1.0.0+b6da9fbffb385e7aa02966b05512f0f0e8764d9f8a09e3e23447a03824a54822",
     "packageHash": "b6da9fbffb385e7aa02966b05512f0f0e8764d9f8a09e3e23447a03824a54822",
     "location": "/components?id=original-product-mega-menu",
-    "importPath": "@/components/anli-motion/original-product-mega-menu"
+    "importPath": "@/components/anli-motion/original-product-mega-menu",
+    "sourceFile": "components/site-header.tsx"
   },
   "sections": [
     {
@@ -28,7 +29,7 @@
       "location": "/components?id=original-hero-motion",
       "importPath": "@/components/anli-motion/original-hero-motion",
       "mountMarker": "<HeroMotionWrapper",
-      "sourceFile": "src/components/sections/hero-section.tsx"
+      "sourceFile": "components/hero-carousel.tsx"
     },
     {
       "sectionId": "sec-kpi-strip",
@@ -48,7 +49,7 @@
       "location": "/components?id=original-counter-motion",
       "importPath": "@/components/anli-motion/original-counter-motion",
       "mountMarker": "<CounterMotionSection",
-      "sourceFile": "src/components/sections/kpi-section.tsx"
+      "sourceFile": "components/kpi-bar.tsx"
     },
     {
       "sectionId": "sec-categories",
@@ -68,7 +69,7 @@
       "location": "/components?id=original-hover-motion",
       "importPath": "@/components/anli-motion/original-hover-motion",
       "mountMarker": "<CategoryHoverMotion",
-      "sourceFile": "src/components/sections/category-section.tsx"
+      "sourceFile": "components/tube-matcher.tsx"
     },
     {
       "sectionId": "sec-featured-systems",
@@ -88,7 +89,7 @@
       "location": "/components?id=original-cards-motion",
       "importPath": "@/components/anli-motion/original-cards-motion",
       "mountMarker": "<ProductCardsMotion",
-      "sourceFile": "src/components/sections/featured-products-section.tsx"
+      "sourceFile": "app/page.tsx"
     },
     {
       "sectionId": "sec-why-us-bento",
@@ -108,7 +109,7 @@
       "location": "/components?id=original-why-us-bento",
       "importPath": "@/components/anli-motion/original-why-us-bento",
       "mountMarker": "<WhyUsBentoSection",
-      "sourceFile": "src/components/sections/why-us-section.tsx"
+      "sourceFile": "components/engineering-bento.tsx"
     },
     {
       "sectionId": "sec-certifications",
@@ -128,7 +129,7 @@
       "location": "/components?id=original-certificate-motion",
       "importPath": "@/components/anli-motion/original-certificate-motion",
       "mountMarker": "<CertificateRailSection",
-      "sourceFile": "src/components/sections/certifications-section.tsx"
+      "sourceFile": "components/cert-grid.tsx"
     },
     {
       "sectionId": "sec-applications",
@@ -148,7 +149,7 @@
       "location": "/components?id=original-scroll-motion",
       "importPath": "@/components/anli-motion/original-scroll-motion",
       "mountMarker": "<ScrollRevealSection",
-      "sourceFile": "src/components/sections/applications-section.tsx"
+      "sourceFile": "app/page.tsx"
     },
     {
       "sectionId": "sec-facility-gallery",
@@ -168,7 +169,7 @@
       "location": "/components?id=original-scroll-motion",
       "importPath": "@/components/anli-motion/original-scroll-motion",
       "mountMarker": "<FacilityScrollSection",
-      "sourceFile": "src/components/sections/facility-section.tsx"
+      "sourceFile": "components/facility-chapters.tsx"
     },
     {
       "sectionId": "sec-cooperation-process",
@@ -188,7 +189,7 @@
       "location": "/components?id=original-scroll-motion",
       "importPath": "@/components/anli-motion/original-scroll-motion",
       "mountMarker": "<ProcessScrollSection",
-      "sourceFile": "src/components/sections/process-section.tsx"
+      "sourceFile": "components/workflow-steps.tsx"
     },
     {
       "sectionId": "sec-grouped-faq",
@@ -208,7 +209,7 @@
       "location": "/components?id=original-grouped-faq",
       "importPath": "@/components/anli-motion/original-grouped-faq",
       "mountMarker": "<GroupedFaqSection",
-      "sourceFile": "src/components/sections/faq-section.tsx"
+      "sourceFile": "components/faq-browser.tsx"
     }
   ]
 }

@@ -70,7 +70,6 @@ export function SiteHeader() {
                       aria-expanded={mega}
                       aria-controls="mega-menu"
                       onClick={() => setMega((v) => !v)}
-                      onFocus={openMega}
                       className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring ${active || mega ? 'text-primary' : 'text-navy'}`}
                     >
                       {n.label}

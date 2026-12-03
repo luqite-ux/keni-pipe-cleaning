@@ -46,7 +46,7 @@ export default function ContactPage() {
             </div>
           </div>
         </address>
-        <div className="rounded-xl border border-border bg-white p-6 lg:p-8">
+        <div className="min-w-0 rounded-xl border border-border bg-white p-5 sm:p-6 lg:p-8">
           <InquiryForm idPrefix="contact" />
         </div>
       </section>

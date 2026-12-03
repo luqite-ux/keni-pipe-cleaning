@@ -125,7 +125,7 @@ export default function HomePage() {
               <Mail className="h-5 w-5 text-cyan" aria-hidden="true" /> {COMPANY.email}
             </a>
           </div>
-          <div className="rounded-xl border border-border bg-white p-6 text-foreground">
+          <div className="min-w-0 rounded-xl border border-border bg-white p-5 text-foreground sm:p-6">
             <InquiryForm idPrefix="home" compact />
           </div>
         </div>

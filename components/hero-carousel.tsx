@@ -59,7 +59,7 @@ export function HeroCarousel() {
         aria-label="Featured equipment"
         className="relative isolate overflow-hidden bg-navy"
       >
-        <div className="relative h-[34rem] sm:h-[38rem] lg:h-[44rem]">
+        <div className="relative sm:h-[38rem] lg:h-[44rem]">
           {SLIDES.map((s, idx) => {
             const active = idx === i
             const light = s.tone === 'light'
@@ -70,57 +70,67 @@ export function HeroCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${idx + 1} of ${SLIDES.length}`}
                 aria-hidden={!active}
-                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                className={`transition-opacity duration-700 ease-in-out sm:absolute sm:inset-0 sm:duration-1000 ${
+                  active ? 'relative flex flex-col opacity-100 sm:block' : 'hidden opacity-0 sm:pointer-events-none sm:block'
+                }`}
               >
-                <img
-                  src={s.image}
-                  alt=""
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${s.side === 'left' ? 'object-[75%_center]' : 'object-[25%_center]'} ${active ? 'scale-105' : 'scale-100'}`}
-                />
+                <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:aspect-auto sm:h-full">
+                  <img
+                    src={s.image}
+                    alt=""
+                    className={`h-full w-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
+                      s.side === 'left' ? 'sm:object-[75%_center]' : 'sm:object-[25%_center]'
+                    } ${active ? 'sm:scale-105' : 'sm:scale-100'}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 hidden sm:block ${
+                      light
+                        ? 'bg-gradient-to-l from-white/95 via-white/80 to-transparent'
+                        : s.side === 'left' && idx === 0
+                          ? 'bg-gradient-to-r from-[#0B1F33] via-[#0B1F33]/80 to-transparent'
+                          : 'bg-gradient-to-r from-[#1c232b] via-[#1c232b]/80 to-transparent'
+                    }`}
+                  />
+                </div>
                 <div
-                  aria-hidden="true"
-                  className={`absolute inset-0 ${
-                    light
-                      ? 'bg-gradient-to-l from-white/95 via-white/80 to-transparent'
-                      : s.side === 'left' && idx === 0
-                        ? 'bg-gradient-to-r from-[#0B1F33] via-[#0B1F33]/80 to-transparent'
-                        : 'bg-gradient-to-r from-[#1c232b] via-[#1c232b]/80 to-transparent'
+                  className={`relative z-10 w-full px-5 pb-20 pt-6 sm:mx-auto sm:flex sm:h-full sm:max-w-[96rem] sm:items-center sm:bg-transparent sm:px-6 sm:py-0 lg:px-12 xl:px-16 ${
+                    light ? 'bg-white' : idx === 0 ? 'bg-[#0B1F33]' : 'bg-[#1c232b]'
                   }`}
-                />
-              <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 lg:px-8">
-                <div
-                  className={`flex max-w-xl flex-col gap-5 ${s.side === 'right' ? 'ml-auto sm:max-w-md lg:max-w-lg' : ''} ${active ? 'animate-in fade-in slide-in-from-bottom-4 duration-700' : ''}`}
                 >
-                  <p className={`text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-primary' : 'text-cyan'}`}>{s.eyebrow}</p>
-                  <h1 className={`text-balance font-display text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}>
-                    {s.title}
-                  </h1>
-                  <p className={`text-pretty text-base leading-relaxed sm:text-lg ${light ? 'text-navy/80' : 'text-slate-200'}`}>{s.text}</p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={s.cta.href}
-                      tabIndex={active ? 0 : -1}
-                      className="inline-flex h-12 items-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-cyan"
-                    >
-                      {s.cta.label}
-                    </Link>
-                    <Link
-                      href="/contact"
-                      tabIndex={active ? 0 : -1}
-                      className={`inline-flex h-12 items-center rounded-md border px-6 text-sm font-semibold transition-colors ${light ? 'border-navy text-navy hover:bg-navy hover:text-white' : 'border-white/60 text-white hover:bg-white hover:text-navy'}`}
-                    >
-                      Request a sample trial
-                    </Link>
+                  <div
+                    className={`flex max-w-xl flex-col gap-4 sm:gap-5 ${s.side === 'right' ? 'sm:ml-auto sm:max-w-md lg:max-w-lg' : ''} ${active ? 'sm:animate-in sm:fade-in sm:slide-in-from-bottom-4 sm:duration-700' : ''}`}
+                  >
+                    <p className={`text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-primary' : 'text-cyan'}`}>{s.eyebrow}</p>
+                    <h1 className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-navy' : 'text-white'}`}>
+                      {s.title}
+                    </h1>
+                    <p className={`text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-navy/85' : 'text-slate-200'}`}>{s.text}</p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href={s.cta.href}
+                        tabIndex={active ? 0 : -1}
+                        className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-cyan sm:h-12 sm:px-6"
+                      >
+                        {s.cta.label}
+                      </Link>
+                      <Link
+                        href="/contact"
+                        tabIndex={active ? 0 : -1}
+                        className={`inline-flex h-11 items-center rounded-md border px-5 text-sm font-semibold transition-colors sm:h-12 sm:px-6 ${light ? 'border-navy text-navy hover:bg-navy hover:text-white' : 'border-white/60 text-white hover:bg-white hover:text-navy'}`}
+                      >
+                        Request a sample trial
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
 
       <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pb-5 lg:px-8">
+        <div className="mx-auto flex max-w-[96rem] items-center justify-between gap-4 px-5 pb-4 sm:px-6 sm:pb-5 lg:px-12 xl:px-16">
           <div className="flex items-center gap-2 rounded-md bg-navy/85 p-1.5 backdrop-blur">
             <button type="button" onClick={() => go(i - 1)} aria-label="Previous slide" className="flex h-9 w-9 items-center justify-center rounded text-white transition-colors hover:bg-primary">
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />

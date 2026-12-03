@@ -34,8 +34,8 @@ export function KpiBar() {
       <CounterMotionSection>
         <div ref={ref} className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-5 lg:px-8">
           {KPIS.map((k) => (
-            <div key={k.label} className="relative flex flex-col gap-1 border-b border-white/10 px-2 py-7 md:border-b-0 md:border-l md:px-6 md:first:border-l-0">
-              <p className="font-display text-3xl font-extrabold tabular-nums text-white sm:text-4xl">
+            <div key={k.label} className="relative flex flex-col gap-1 border-b border-white/10 px-2 py-6 md:border-b-0 md:border-l md:px-5 lg:px-6 md:first:border-l-0">
+              <p className="whitespace-nowrap font-display text-2xl font-extrabold tabular-nums text-white sm:text-3xl lg:text-[2rem]">
                 <span className="text-cyan">{k.prefix}</span>
                 <CountUp to={k.value} active={seen} />
                 <span className="text-cyan">{k.suffix}</span>

@@ -48,7 +48,7 @@ export function FacilityChapters() {
         </div>
       </div>
 
-      <ol className="flex flex-col gap-6 lg:gap-24 lg:py-16">
+      <ol className="flex flex-col gap-5 lg:gap-8 lg:py-4">
         {BAYS.map((b, i) => (
           <li
             key={b.title}
