@@ -1,0 +1,55 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useInView } from '@/components/reveal'
+import { KPIS } from '@/lib/site'
+import { CounterMotionSection } from '@/components/anli-motion/original-counter-motion'
+
+function CountUp({ to, active }: { to: number; active: boolean }) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (!active) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setN(to)
+      return
+    }
+    let raf = 0
+    const start = performance.now()
+    const dur = 1600
+    const tick = (t: number) => {
+      const p = Math.min((t - start) / dur, 1)
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, to])
+  return <>{n}</>
+}
+
+export function KpiBar() {
+  const { ref, seen } = useInView<HTMLDivElement>(0.3)
+  return (
+    <section aria-label="Key figures" className="bg-navy text-white">
+      <CounterMotionSection>
+        <div ref={ref} className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-5 lg:px-8">
+          {KPIS.map((k) => (
+            <div key={k.label} className="relative flex flex-col gap-1 border-b border-white/10 px-2 py-7 md:border-b-0 md:border-l md:px-6 md:first:border-l-0">
+              <p className="font-display text-3xl font-extrabold tabular-nums text-white sm:text-4xl">
+                <span className="text-cyan">{k.prefix}</span>
+                <CountUp to={k.value} active={seen} />
+                <span className="text-cyan">{k.suffix}</span>
+              </p>
+              <p className="text-xs font-medium uppercase tracking-widest text-slate-300">{k.label}</p>
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-0.5 bg-cyan transition-[width] duration-[1600ms] ease-out"
+                style={{ width: seen ? '100%' : '0%' }}
+              />
+            </div>
+          ))}
+        </div>
+      </CounterMotionSection>
+    </section>
+  )
+}

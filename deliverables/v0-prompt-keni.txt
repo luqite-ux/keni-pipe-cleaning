@@ -1,0 +1,62 @@
+Build a complete, cohesive, production-grade Next.js (App Router, TypeScript, Tailwind CSS) B2B industrial machinery website for **Ningbo Keni Pipe Cleaning Technology Co., Ltd.** (brand trademark: **KNG**), a specialist manufacturer of precision metal pipe inner-wall and outer-wall cleaning equipment based in Ningbo, China.
+
+VERBATIM OWNER REQUIREMENTS TO IMPLEMENT FAITHFULLY:
+1. "域名和邮箱我后续再给。"
+2. "请重点看【独立站参考.txt】，里面有客户的建站要求。"
+3. "务必仔细分析所有资料，包括Excel里面的图片，PDF要进行分析和拆解，里面的产品参数要放到对应的产品里；案例要放在案例那边；证书每一和要单独拎出来展示；客户所合作的用户等等都尽量展示出来。在客户提供的参考里面，挑选或组合出合适的呈现方案，优先复用案例库里已验证的现代交互与动效组件（如轮播、滚动入场、悬停反馈、Bento 卡片等），做出有层次的动态质感，不要做成死气沉沉的静态页。"
+
+MANDATORY VISUAL & COLOR SYSTEM (STRICT ENFORCEMENT):
+- Primary surface for page background, section bands, product cards, category cards, certification cards, and facility cards: PURE CRISP WHITE (#FFFFFF) with clean #E2E8F0 1px steel borders. NEVER use washed-out gray/blue-tinted cards or light-blue section backgrounds (no bg-slate-50 or bg-blue-50 behind white product cutouts).
+- Structural Contrast Anchors: Deep Industrial Navy (#0B1F33 / #102A43) for top contrast utility bar/KPI metrics band/footer, paired with Precision Cyan (#0284C7 / #0095D9) interactive buttons, hover states, and progress indicators inspired by Ultra Clean Technologies (ultracleantech.com), HEMO GmbH (hemogmbh.de), BvL (bvl-cleaning.com), Firbimatic, and HPS Pigging Systems.
+- Layered Industrial Motion & Tactile Depth (respecting prefers-reduced-motion & intersection-based reveals):
+  * Hero Widescreen 3-Slide Carousel with smooth transitions, manual Prev/Next/Dot/Pause controls, and asymmetric negative safe zones (Slide 1 left dark navy overlay, Slide 2 right light silver overlay with dark navy text, Slide 3 left dark graphite overlay).
+  * Viewport-triggered Count-Up KPI metrics bar (2014 Established, 600 m² Facility, φ6–φ120 mm Bore Coverage, ≥98% Cleanliness Target, 15 Granted Patents).
+  * Interactive Header Mega-Menu dropdown over "Products" displaying visual category cards and direct links to all 4 machine series.
+  * Interactive Tube Cleaning Matcher & Featured Equipment Cards with clean hover elevation, specification tags, and instant "Add to Quote" Slide-Over Quote Basket drawer.
+  * Engineering & Manufacturing Bento Grid showcasing the 3 core technologies (FSB Flexible Shaft Brush, GC Sponge Pigging PIG, HC Hydrodynamic Cavitation) plus self-machined CNC capacity & lab QC instruments.
+  * Individual Interactive Compliance & Patent Cards: ALL 7 qualifications MUST be displayed as separate distinct cards with clickable detail inspection modal/drawer (no lumping into a single paragraph).
+  * Progressive scroll reveal chapters for the 7 real workshop/facility bays and 4-step Sample-Trial-to-Commissioning Workflow.
+  * Categorized Accordion FAQ page/preview across 6 functional categories.
+
+VERIFIED CORPORATE, PRODUCT, FACILITY, CERTIFICATION & FAQ FACTS:
+- Legal Entity: Ningbo Keni Pipe Cleaning Technology Co., Ltd. | Brand: KNG | Established: August 2014
+- Manufacturing Plant: 600 m² (300 + 300 m²) at No. 192 Miaodai Road, Xiepu Town, Zhenhai District, Ningbo, Zhejiang, China
+- Team: 3 senior mechanical engineers, 2 automation electrical engineers, 5 dedicated technical service engineers
+- Direct Contacts: Mobile +86 159 6892 7075 / +86 189 5783 3133 | Landline 0574-87602809 | Email nbkeni@163.com
+- Core Equipment Catalog (attach real uploaded machine images & complete spec tables on each product card + /products/[slug]):
+  1) **KNG-RB-120** — High-Speed Reciprocating Brush Inner-Wall Cleaning System (Category: Steel Pipe Inner-Wall Cleaning Equipment): Physical brush abrasion replacing acid pickling; bore φ6–φ120 mm; straight length 6–60 m; VFD speed; cleanliness ≥98%; typical power 15–45 kW; optional patented brush head (app. 2023109370535) & lifting feed mechanism (ZL2024213497435); MOQ 1 Set.
+  2) **KNG-GC** — Polymer Sponge-Ball Degreasing & Flushing System (GC Process) (Category: Steel Pipe Inner-Wall Cleaning Equipment): Fluid-driven porous sponge ball (Φ15/20/25/30 mm) with pressure-feedback auto reversal; 70–75 °C phosphorus-free degreaser (1:10 dilution); straight 6–25 m & coiled pipe 100–800 m; bore φ8–φ38 mm (expandable); cleanliness ≥98%; MOQ 1 Set.
+  3) **KNN6-35** — Small-Bore Steel Pipe Inner-Wall Automatic Cleaning Machine (Category: Steel Pipe Inner-Wall Cleaning Equipment): Dedicated small-bore bore degreasing & drying on one unit; bore φ6–φ35 mm; 55 kW / 380 V; ≤1.0 MPa; 9200×2100×965 mm; primary & secondary degreasing + rinsing + hot-air drying for bright annealing prep on titanium, zirconium-based & nickel-based alloy tubes; cleanliness ≥98%; MOQ 1 Set.
+  4) **KNWZ6-45** — In-line Stainless Steel Pipe Outer-Wall Cleaning Machine (Category: Steel Pipe Outer-Wall Cleaning Equipment; variants KNWZ6-25S semi-auto / KNWZ6-25Z auto): Chemical-free pure hot water (>60 °C) high-pressure (>2 MPa) 304 SS jet barrel + two-stage floating POM/304 air-knife blower; OD φ6–φ45 mm, wall 1–5 mm, line speed ≤4 m/min, finish Ra ≤ 1.6, 12.5 kW total (8 kW heater), 200 m head / 2.5 m³/h pump; MOQ 1 Set.
+- Service Pillar & Applications (/solutions, /services, /capabilities): Sample tube trial cleaning (lead time confirmed upon sample specs & contamination), production line integration (drawing, annealing, finishing, packaging), in-house machining center (850 machining center, 3x Wire EDM, 3x CNC lathe, 4x milling, band saw, sandblaster), QC lab (HM-YZ oil particle counter, 721G-100 spectrophotometer, 38MP microscope, LUYOR-3130 fluorescent leak lamp, DR101 meter, FA1204-PRO balance, FLUKE F971 thermometer), 100% no-load run-in, 0.7–1.0 MPa pressure test & live material trial wash before shipment. Target industries: semiconductor high-purity lines, aerospace tubing, hydraulic lines, specialty corrosion-resistant alloy pipes. Note: Do NOT fabricate third-party client company names or fake client logos; present application capabilities & real workshop bays cleanly.
+- 7 Individual Compliance, IP & Qualification Cards (/certifications & Home rail):
+  1) National High-Tech Enterprise (GR202333101403, Dec 8, 2023, 3-year term)
+  2) ISO 9001:2015 / GB/T 19001-2016 QMS (HBC23Q0383R0S, Apr 2023 – Apr 2026, R&D & sales of pipe cleaning equipment)
+  3) GB/T 29490-2013 IP Management System (483IP20230065R0S, through Apr 17, 2026)
+  4) National Technology-Based SME (202333021100004257)
+  5) Innovative SME & Zhenhai District Enterprise Engineering Technology R&D Center (2026)
+  6) AAA Enterprise Credit & Integrity Honors (6 AAA recognitions + 2022 Tax Credit Grade B, Score 90)
+  7) Class 7 Registered Trademark "KNG" & 15 Granted National Patents (incl. 2023109370535 & ZL2024213497435)
+- Complete Routing & Functional Features:
+  * Multi-page architecture: `/`, `/products`, `/products/[slug]`, `/solutions`, `/capabilities`, `/certifications`, `/services`, `/about`, `/faq`, `/news`, `/contact`, `/thank-you`, `/privacy-policy`.
+  * Persistent slide-over Quote Cart drawer allowing buyers to add one or more cleaning machines and submit a multi-system RFQ.
+  * Every inquiry form (Contact page, Quote Drawer, Home RFQ card) MUST allocate an independent CAPTCHA UI placeholder/component with a 4-character alphanumeric challenge image box + refresh button.
+  * Strict Prohibitions:
+    - ZERO mention of "warranty", "warranties", "guarantee", "guaranteed" anywhere in copy, FAQ, specs, metadata, or buttons (strict company policy; ongoing spare parts & maintenance support only without any warranty terms).
+    - ZERO fake client logos or invented case customer names.
+    - ZERO unrequested social-media icons/links (only Email, Phone, and on-site Quote Forms).
+    - ZERO Chinese characters anywhere on the English storefront pages.
+    - Footer Copyright MUST read verbatim: `Copyright © {new Date().getFullYear()} Ningbo Keni Pipe Cleaning Technology Co., Ltd. All rights reserved.`
+
+ATTACHED VERIFIED CUSTOMER & BRAND ASSET URLS (USE THESE EXACT URLS IN COMPONENTS, NEVER USE PLACEHOLDERS):
+- brand-logo-dark: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/01-930d3de62be8.png
+- brand-logo-light: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/02-ea65544eb4b3.png
+- mandatory-banner-1: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/03-4a935bc3bf39.jpg
+- mandatory-banner-2: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/04-f102a941b3b6.jpg
+- mandatory-banner-3: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/05-2bcd7e48987d.jpg
+- representative-product-kng-rb-120: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/06-c7ab02a9bc95.jpg
+- representative-product-kng-gc: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/07-5166c52c8a6f.jpg
+- representative-product-knn6-35: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/08-e4fee16810e9.jpg
+- representative-product-knwz6-45: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/09-a9758071b9eb.jpg
+- facility-gate: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/10-82050db0e777.jpg
+- facility-assembly: https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/11-a7d324dff44b.jpg

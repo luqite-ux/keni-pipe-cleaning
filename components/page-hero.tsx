@@ -1,0 +1,31 @@
+import Link from 'next/link'
+
+export function PageHero({ eyebrow, title, text, crumb }: { eyebrow: string; title: string; text?: string; crumb: string }) {
+  return (
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div className="blueprint-grid absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-4 py-14 lg:px-8 lg:py-20">
+        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-300">
+          <Link href="/" className="hover:text-cyan">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+          <span aria-current="page">{crumb}</span>
+        </nav>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-cyan">{eyebrow}</p>
+        <h1 className="max-w-3xl text-balance font-display text-4xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
+        {text && <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-slate-300">{text}</p>}
+      </div>
+    </section>
+  )
+}
+
+export function SectionHead({ eyebrow, title, text, className = '' }: { eyebrow: string; title: string; text?: string; className?: string }) {
+  return (
+    <div className={`mb-10 flex max-w-2xl flex-col gap-3 ${className}`}>
+      <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">{eyebrow}</p>
+      <h2 className="text-balance font-display text-3xl font-extrabold text-navy sm:text-4xl">{title}</h2>
+      {text && <p className="text-pretty leading-relaxed text-muted-foreground">{text}</p>}
+    </div>
+  )
+}

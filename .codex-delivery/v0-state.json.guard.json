@@ -1,0 +1,31 @@
+{
+  "attempts": [
+    {
+      "id": "001f601f-18a1-437f-8b59-fc4e9f509498",
+      "fingerprint": "85c78bfb0f2a07a5cd39b3fab8ad48e85153305e213fd1f5d8ef6b9d50e07b42",
+      "purpose": "initial",
+      "scope": [
+        "Home",
+        "Products and product detail",
+        "Solutions",
+        "Capabilities",
+        "Certifications (7 individual cards)",
+        "Services",
+        "About",
+        "FAQ",
+        "News",
+        "Contact/RFQ with CAPTCHA & Quote Drawer",
+        "Motion UI"
+      ],
+      "missing_files": [],
+      "chat_id": "sQkslo1a5Lm",
+      "sent_at": "2026-12-03T00:53:52.962Z",
+      "pending": true,
+      "reserved_usd": 7,
+      "cost_usd": null,
+      "message_id": "SAlL2A9P92upJwla0gfclzBCLXbSAsSJ",
+      "received_at": "2026-12-03T00:53:58.526Z"
+    }
+  ],
+  "legacy_recovery_count": 0
+}

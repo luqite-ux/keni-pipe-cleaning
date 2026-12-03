@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "customer": "宁波科尼管洁净科技有限公司",
+  "mcpProjectId": "dca379c8-ed06-4bbb-9ca8-a6ea1c35e855",
+  "navigationComponent": {
+    "componentId": "original-product-mega-menu",
+    "version": "1.0.0+b6da9fbffb385e7aa02966b05512f0f0e8764d9f8a09e3e23447a03824a54822",
+    "packageHash": "b6da9fbffb385e7aa02966b05512f0f0e8764d9f8a09e3e23447a03824a54822",
+    "location": "/components?id=original-product-mega-menu",
+    "importPath": "@/components/anli-motion/original-product-mega-menu"
+  },
+  "sections": [
+    {
+      "sectionId": "sec-hero",
+      "query": "hero-carousel",
+      "candidates": [
+        {
+          "id": "original-hero-motion",
+          "title": "Establish KNG inner/outer precision tube cleaning authority and drive immediate buyer navigation to systems or sample trial requests.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-hero-motion",
+      "version": "1.0.0+af1c84bac3c7ec8c587cc1b12a052b0775de66baad118121ade6baf0e79ba720",
+      "packageHash": "af1c84bac3c7ec8c587cc1b12a052b0775de66baad118121ade6baf0e79ba720",
+      "location": "/components?id=original-hero-motion",
+      "importPath": "@/components/anli-motion/original-hero-motion",
+      "mountMarker": "<HeroMotionWrapper",
+      "sourceFile": "src/components/sections/hero-section.tsx"
+    },
+    {
+      "sectionId": "sec-kpi-strip",
+      "query": "metrics-counter",
+      "candidates": [
+        {
+          "id": "original-counter-motion",
+          "title": "Give overseas industrial buyers immediate verifiable engineering scale.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-counter-motion",
+      "version": "1.0.0+a1f49ebb4575d0a5ddcf0469c5a152698e8f62bc237b2dbd0970406522f6b396",
+      "packageHash": "a1f49ebb4575d0a5ddcf0469c5a152698e8f62bc237b2dbd0970406522f6b396",
+      "location": "/components?id=original-counter-motion",
+      "importPath": "@/components/anli-motion/original-counter-motion",
+      "mountMarker": "<CounterMotionSection",
+      "sourceFile": "src/components/sections/kpi-section.tsx"
+    },
+    {
+      "sectionId": "sec-categories",
+      "query": "category-selector",
+      "candidates": [
+        {
+          "id": "original-hover-motion",
+          "title": "Help engineers pick the right cleaning method in under 15 seconds.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-hover-motion",
+      "version": "1.0.0+203f97eb259db5fa0fbeed9acc480c8d512fc649d8ee002eecc4982fb38bba13",
+      "packageHash": "203f97eb259db5fa0fbeed9acc480c8d512fc649d8ee002eecc4982fb38bba13",
+      "location": "/components?id=original-hover-motion",
+      "importPath": "@/components/anli-motion/original-hover-motion",
+      "mountMarker": "<CategoryHoverMotion",
+      "sourceFile": "src/components/sections/category-section.tsx"
+    },
+    {
+      "sectionId": "sec-featured-systems",
+      "query": "featured-products",
+      "candidates": [
+        {
+          "id": "original-cards-motion",
+          "title": "Direct comparison and RFQ basket selection across all 4 core machines.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-cards-motion",
+      "version": "1.0.0+d44c55665780ab848d5cea18ea68edfc3367252b061a4e591cec3378a3576ae0",
+      "packageHash": "d44c55665780ab848d5cea18ea68edfc3367252b061a4e591cec3378a3576ae0",
+      "location": "/components?id=original-cards-motion",
+      "importPath": "@/components/anli-motion/original-cards-motion",
+      "mountMarker": "<ProductCardsMotion",
+      "sourceFile": "src/components/sections/featured-products-section.tsx"
+    },
+    {
+      "sectionId": "sec-why-us-bento",
+      "query": "engineering-bento",
+      "candidates": [
+        {
+          "id": "original-why-us-bento",
+          "title": "Prove full-stack in-house manufacturing, self-machined precision components, and 100% 0.7-1.0 MPa factory acceptance testing.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-why-us-bento",
+      "version": "1.0.0+7c7ee0ed20201fff5e4d9c041fededae0f7d9844f0f1c0032b7069fdb21e95e2",
+      "packageHash": "7c7ee0ed20201fff5e4d9c041fededae0f7d9844f0f1c0032b7069fdb21e95e2",
+      "location": "/components?id=original-why-us-bento",
+      "importPath": "@/components/anli-motion/original-why-us-bento",
+      "mountMarker": "<WhyUsBentoSection",
+      "sourceFile": "src/components/sections/why-us-section.tsx"
+    },
+    {
+      "sectionId": "sec-certifications",
+      "query": "certifications-rail",
+      "candidates": [
+        {
+          "id": "original-certificate-motion",
+          "title": "Fulfill customer requirement to highlight every qualification and patent individually for audit confidence.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-certificate-motion",
+      "version": "1.0.0+a90bcac47616ba453be616bcec56ddfab85f7a704fe9c7c811706444362e7e24",
+      "packageHash": "a90bcac47616ba453be616bcec56ddfab85f7a704fe9c7c811706444362e7e24",
+      "location": "/components?id=original-certificate-motion",
+      "importPath": "@/components/anli-motion/original-certificate-motion",
+      "mountMarker": "<CertificateRailSection",
+      "sourceFile": "src/components/sections/certifications-section.tsx"
+    },
+    {
+      "sectionId": "sec-applications",
+      "query": "applications-alloys",
+      "candidates": [
+        {
+          "id": "original-scroll-motion",
+          "title": "Connect equipment capability directly to buyer metallurgy and downstream processes (bright annealing, welding, coating).",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-scroll-motion",
+      "version": "1.0.0+f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "packageHash": "f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "location": "/components?id=original-scroll-motion",
+      "importPath": "@/components/anli-motion/original-scroll-motion",
+      "mountMarker": "<ScrollRevealSection",
+      "sourceFile": "src/components/sections/applications-section.tsx"
+    },
+    {
+      "sectionId": "sec-facility-gallery",
+      "query": "facility-showcase",
+      "candidates": [
+        {
+          "id": "original-scroll-motion",
+          "title": "Provide authentic factory inspection visuals without generic stock photos.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-scroll-motion",
+      "version": "1.0.0+f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "packageHash": "f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "location": "/components?id=original-scroll-motion",
+      "importPath": "@/components/anli-motion/original-scroll-motion",
+      "mountMarker": "<FacilityScrollSection",
+      "sourceFile": "src/components/sections/facility-section.tsx"
+    },
+    {
+      "sectionId": "sec-cooperation-process",
+      "query": "trial-delivery-process",
+      "candidates": [
+        {
+          "id": "original-scroll-motion",
+          "title": "Address custom equipment engineering workflow and zero-warranty compliant lifetime spare-parts support.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-scroll-motion",
+      "version": "1.0.0+f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "packageHash": "f6379ce9289012c4972e866dc902855ed97fa3bb0339b9bc9c13c808dafc17ab",
+      "location": "/components?id=original-scroll-motion",
+      "importPath": "@/components/anli-motion/original-scroll-motion",
+      "mountMarker": "<ProcessScrollSection",
+      "sourceFile": "src/components/sections/process-section.tsx"
+    },
+    {
+      "sectionId": "sec-grouped-faq",
+      "query": "faq-and-rfq",
+      "candidates": [
+        {
+          "id": "original-grouped-faq",
+          "title": "Resolve buyer questions on MOQ, sample trials, lead times, and capture verified technical RFQs.",
+          "productionReady": true,
+          "confidence": 0.94
+        }
+      ],
+      "decision": "selected",
+      "componentId": "original-grouped-faq",
+      "version": "1.0.0+2705cb80a64028a41efe3aab39a7a84a4ba18e54ae9bf5eaaf5a14666caf4de4",
+      "packageHash": "2705cb80a64028a41efe3aab39a7a84a4ba18e54ae9bf5eaaf5a14666caf4de4",
+      "location": "/components?id=original-grouped-faq",
+      "importPath": "@/components/anli-motion/original-grouped-faq",
+      "mountMarker": "<GroupedFaqSection",
+      "sourceFile": "src/components/sections/faq-section.tsx"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "customer_key": "D:/Cursor/Grand/dulizhan/keni-pipe-cleaning",
+  "team_id": "team_v0pxRIIzSUGJleUTRNSz6GS4",
+  "checked_at": "2026-12-03T00:53:50.780Z",
+  "billing": {
+    "complete": true,
+    "source": "D:\\Cursor\\Grand\\dulizhan\\keni-pipe-cleaning\\.codex-delivery\\v0-discovery.json; official team API found no matching project or chat",
+    "total_usd": 0,
+    "chat_ids": [],
+    "reconciled_attempt_ids": []
+  },
+  "request": {
+    "purpose": "initial",
+    "scope": [
+      "Home",
+      "Products and product detail",
+      "Solutions",
+      "Capabilities",
+      "Certifications (7 individual cards)",
+      "Services",
+      "About",
+      "FAQ",
+      "News",
+      "Contact/RFQ with CAPTCHA & Quote Drawer",
+      "Motion UI"
+    ],
+    "estimated_usd": 3
+  },
+  "source": {
+    "inspection": "empty",
+    "download_verified": false,
+    "empty_verified": true,
+    "local_repair_possible": false,
+    "missing_files": []
+  }
+}

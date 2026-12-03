@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "customer": "宁波科尼管洁净科技有限公司",
+  "customerIndustry": "Precision Industrial Pipe & Tube Cleaning Equipment Manufacturing",
+  "products": [
+    "KNG-RB-120 High-Speed Reciprocating Brush System",
+    "KNG-GC Polymer Sponge-Ball Coiled Pipe System",
+    "KNN6-35 Small-Bore Automatic Cleaning Machine",
+    "KNWZ6-45 In-line Stainless Outer-Wall Cleaning Machine"
+  ],
+  "targetBuyers": [
+    "Stainless / Titanium / Zirconium Seamless Tube Manufacturers",
+    "Semiconductor & High-Purity Piping Contractors",
+    "Aerospace & Hydraulic Conduit OEMs"
+  ],
+  "peers": [
+    {
+      "url": "https://ultracleantech.com/our-products/",
+      "normalizedDomain": "ultracleantech.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "United States",
+        "whyCompetitor": "Customer explicitly selected in 独立站参考.txt L1 & L13 as primary product showcase benchmark for hydraulic/industrial tube internal projectile cleaning.",
+        "sourceUrl": "https://ultracleantech.com/our-products/"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://ultracleantech.com/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Clean white body + deep navy/cyan utility header + View Quote action + industrial cleanliness standard framing.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/ultracleantech_home.json",
+            "sha256": "f01db10f529679353e286b4c3724beb80582714cf33239112b10312667a92440"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://ultracleantech.com/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Structured multi-column hover dropdown sorting equipment by Cleaning / Launchers / Production Equipment / Projectiles.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/ultracleantech_home.json",
+            "sha256": "f01db10f529679353e286b4c3724beb80582714cf33239112b10312667a92440"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://ultracleantech.com/our-products/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Direct visual category cards grid with ISO cleanliness target & multi-line application copy.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/ultracleantech_products.json",
+            "sha256": "eb400554aff6cfd8aacb82927fcbeb4eeebc3fbc528e1cf96e2ea9db87ec9d7a"
+          }
+        }
+      ],
+      "homeSections": [
+        "Hero banner",
+        "Industries served strip",
+        "Core cleaning technology summary",
+        "Product line categories",
+        "Trust credentials",
+        "Footer inquiry"
+      ],
+      "navigation": [
+        "Home",
+        "Our Company",
+        "Our Products (Mega Menu)",
+        "Education",
+        "Contact Us",
+        "View Quote"
+      ],
+      "productTaxonomy": [
+        "Cleaning Launchers",
+        "Production Equipment",
+        "Projectiles & Media",
+        "Sealing & Accessories"
+      ],
+      "adopt": [
+        "White #FFFFFF ground + navy/cyan palette",
+        "Header View Quote trigger & mega-menu categories",
+        "Clean bore cleanliness emphasis"
+      ],
+      "reject": [
+        "Third-party USA toll-free phones & brand name Ultra Clean",
+        "Sealed plastic capsules / breathers outside Ningbo Keni scope"
+      ],
+      "evidence": [
+        {
+          "url": "https://ultracleantech.com/our-products/",
+          "observation": "Verified clean industrial white card taxonomy and quote workflow."
+        }
+      ]
+    },
+    {
+      "url": "https://hemogmbh.de/en/home/",
+      "normalizedDomain": "hemogmbh.de",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "Germany",
+        "whyCompetitor": "Customer explicitly marked as peer benchmark enterprise (\"客户的对标企业\") in 独立站参考.txt L5 for industrial metal parts cleaning engineering.",
+        "sourceUrl": "https://hemogmbh.de/en/home/"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://hemogmbh.de/en/home/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Executive machinery hero banner + live animated KPI counter strip + direct contact block.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hemogmbh_en.json",
+            "sha256": "4054e0723b9a7c285933c473ab6613ce7db1ef8369da7e0e983e5283aa391edb"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://hemogmbh.de/en/home/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Compact 6-link industrial top bar with Applications hierarchy.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hemogmbh_en.json",
+            "sha256": "4054e0723b9a7c285933c473ab6613ce7db1ef8369da7e0e983e5283aa391edb"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://hemogmbh.de/metallreinigungsanlagen/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Brushed silver metallic machine cut-in top band on white spec sheet layout with clean icon callout.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hemogmbh_products.json",
+            "sha256": "999c569e7d0c3c7573daabc44117595e655034c351afdb8d0e2bad037b9ccc07"
+          }
+        }
+      ],
+      "homeSections": [
+        "Full-bleed machinery hero",
+        "Counter KPI bar",
+        "Application technology overview",
+        "Contact & credentials footer"
+      ],
+      "navigation": [
+        "Home",
+        "Applications",
+        "News",
+        "History",
+        "Contact"
+      ],
+      "productTaxonomy": [
+        "Ultrasonic Cleaning",
+        "Hydrocarbon Systems",
+        "Solvent & Hybrid Metal Cleaning",
+        "Special Applications"
+      ],
+      "adopt": [
+        "Executive full-bleed machinery hero composition",
+        "KPI metric counter ribbon",
+        "Clean specification page header pacing"
+      ],
+      "reject": [
+        "HEMO German history, careers page, and solvent-degreasing vacuum machine specs"
+      ],
+      "evidence": [
+        {
+          "url": "https://hemogmbh.de/en/home/",
+          "observation": "Verified German benchmark home layout and KPI counter presentation."
+        }
+      ]
+    },
+    {
+      "url": "https://www.bvl-cleaning.com/en/cleaning-systems",
+      "normalizedDomain": "bvl-cleaning.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "Germany",
+        "whyCompetitor": "Customer reference URL in 独立站参考.txt L7 specializing in industrial cleaning machines, process testing centers, and custom line integration.",
+        "sourceUrl": "https://www.bvl-cleaning.com/en/cleaning-systems"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.bvl-cleaning.com/en",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Configured/Combined/Automated value hero with dark blue industrial sub-band and clear cleaning-system cards.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/bvl_home_clean.json",
+            "sha256": "3b8517bdd05506e271599140721b044664d310839def460372176728f0bc2ee0"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.bvl-cleaning.com/en",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Mega-navigation split into Cleaning Systems, Industries, System Components, Service, Contact + Needs Analysis.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/bvl_home_clean.json",
+            "sha256": "3b8517bdd05506e271599140721b044664d310839def460372176728f0bc2ee0"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.bvl-cleaning.com/en/cleaning-systems",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Card catalog + Technology Center cleaning-trial narrative + Needs Analysis CTA.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/bvl_products_clean.json",
+            "sha256": "b9fb418b8fde82b5fce12e5ae4c3cf5d41ee17584a3853430df26ec2e317e88f"
+          }
+        }
+      ],
+      "homeSections": [
+        "Industrial value hero",
+        "System series card grid",
+        "Technology Center trial testing",
+        "Needs analysis CTA",
+        "Industries list"
+      ],
+      "navigation": [
+        "Cleaning Systems",
+        "Industries",
+        "System Components",
+        "Service",
+        "Contact",
+        "Needs Analysis"
+      ],
+      "productTaxonomy": [
+        "Basket Systems",
+        "Continuous Conveyor Systems",
+        "High-Pressure Systems",
+        "Individual Systems & Trials"
+      ],
+      "adopt": [
+        "Modular system card taxonomy on dark/white bands",
+        "Dedicated Technology Center sample trial cleaning block",
+        "Quick Needs Analysis matcher"
+      ],
+      "reject": [
+        "German Water Management Act WHG & VDA claims and cookie banner UI clutter"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bvl-cleaning.com/en/cleaning-systems",
+          "observation": "Verified BvL clean card grid and trial-testing callout."
+        }
+      ]
+    },
+    {
+      "url": "https://www.hps-pigging.com/who-we-work-with/chemicals/",
+      "normalizedDomain": "hps-pigging.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "United Kingdom / USA",
+        "whyCompetitor": "Customer reference URL in 独立站参考.txt L11 specializing in pipeline sponge/pigging sphere engineering and chemical process efficiency.",
+        "sourceUrl": "https://www.hps-pigging.com/who-we-work-with/chemicals/"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.hps-pigging.com/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Navy #142B54 + bright cyan #25B7E8 palette with clear Request Quote / Specialist dual CTA.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hps_home.json",
+            "sha256": "24d796564d548fa7650fbed880cdcb0152daba537a1fb1c22b937c75e59cfccf"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.hps-pigging.com/pigging-systems/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Solutions / Industries / Resources / Aftercare taxonomy built for technical procurement engineers.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hps_products_clean.json",
+            "sha256": "58fafd4be62b5cfab710fd18f38fb5be12b54af0d975bd2c05bc2a5d6cc66834"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.hps-pigging.com/pigging-systems/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Split pigging demo visual + condensed uppercase heading + crisp Benefits & Requirements checklist.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/hps_products_clean.json",
+            "sha256": "58fafd4be62b5cfab710fd18f38fb5be12b54af0d975bd2c05bc2a5d6cc66834"
+          }
+        }
+      ],
+      "homeSections": [
+        "Split pigging hero",
+        "Proven metrics",
+        "Where losses occur",
+        "Engineered requirements & benefits",
+        "Inline contact form"
+      ],
+      "navigation": [
+        "Solutions",
+        "Industries",
+        "Resources",
+        "Case Studies",
+        "About HPS",
+        "Aftercare"
+      ],
+      "productTaxonomy": [
+        "Single Pig Systems",
+        "Automated Manifolds",
+        "Process Sectors"
+      ],
+      "adopt": [
+        "Deep navy + electric cyan high-contrast pairing",
+        "Dual Primary/Secondary CTA contrast",
+        "Clean process benefits & application sector breakdown"
+      ],
+      "reject": [
+        "HPS food/confectionery claims, chatbot widget, and non-applicable sanitary valve claims"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.hps-pigging.com/pigging-systems/",
+          "observation": "Verified HPS navy/cyan contrast hierarchy and benefits block."
+        }
+      ]
+    },
+    {
+      "url": "https://www.firbimatic.com/cn/%E4%BA%A7%E5%93%81/%E5%BC%82%E5%9E%8B%E7%AE%A1%E5%92%8C%E7%89%B9%E6%AE%8A%E9%83%A8%E4%BB%B6%E6%B8%85%E6%B4%97%E8%AE%BE%E5%A4%87",
+      "normalizedDomain": "firbimatic.com",
+      "source": "web",
+      "overseasEvidence": {
+        "country": "Italy",
+        "whyCompetitor": "Customer reference URL in 独立站参考.txt L9 specializing in industrial pipe, coil, and precision tube cleaning lines.",
+        "sourceUrl": "https://www.firbimatic.com/cn/%E4%BA%A7%E5%93%81/%E5%BC%82%E5%9E%8B%E7%AE%A1%E5%92%8C%E7%89%B9%E6%AE%8A%E9%83%A8%E4%BB%B6%E6%B8%85%E6%B4%97%E8%AE%BE%E5%A4%87"
+      },
+      "pagesReviewed": [
+        {
+          "kind": "home",
+          "url": "https://www.firbimatic.com/en/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Industrial contact topbar + technical sector navigation.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/firbimatic_home.json",
+            "sha256": "0b6d23288d36178b1a79108c462e3d59b6a59f9d13b1c00a44ab374fce18f29d"
+          }
+        },
+        {
+          "kind": "navigation",
+          "url": "https://www.firbimatic.com/en/",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Company / Products / Applications / Technologies / Customer Care / Contact hierarchy.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/firbimatic_home.json",
+            "sha256": "0b6d23288d36178b1a79108c462e3d59b6a59f9d13b1c00a44ab374fce18f29d"
+          }
+        },
+        {
+          "kind": "products",
+          "url": "https://www.firbimatic.com/cn/%E4%BA%A7%E5%93%81/%E5%BC%82%E5%9E%8B%E7%AE%A1%E5%92%8C%E7%89%B9%E6%AE%8A%E9%83%A8%E4%BB%B6%E6%B8%85%E6%B4%97%E8%AE%BE%E5%A4%87",
+          "checkedAt": "2026-12-03T00:48:00.000Z",
+          "observation": "Metal alloy applicability badges (Steel, Copper, Nickel, Titanium) + step-by-step operating cycle + basic tech data table.",
+          "evidence": {
+            "path": "deliverables/blueprint-evidence/firbimatic_products.json",
+            "sha256": "b5912b75db20038f419ebee4d82d1475edc9b9e774bc4926badb7520ad453ec9"
+          }
+        }
+      ],
+      "homeSections": [
+        "System overview",
+        "Feature list",
+        "Working cycle phases",
+        "Technical spec table",
+        "Manual download CTA"
+      ],
+      "navigation": [
+        "Company",
+        "Products",
+        "Applications",
+        "Technologies",
+        "Customer Care",
+        "News",
+        "Contact"
+      ],
+      "productTaxonomy": [
+        "Solvent Systems",
+        "Pipes & Profiles Cleaning",
+        "Custom High-Capacity Lines"
+      ],
+      "adopt": [
+        "Step-by-step process cycle explanation",
+        "Target alloys badge grid",
+        "Structured technical data matrix"
+      ],
+      "reject": [
+        "Siemens PLC brand assumption unless verified on KNG, solvent perchloroethylene claims"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.firbimatic.com/cn/%E4%BA%A7%E5%93%81/%E5%BC%82%E5%9E%8B%E7%AE%A1%E5%92%8C%E7%89%B9%E6%AE%8A%E9%83%A8%E4%BB%B6%E6%B8%85%E6%B4%97%E8%AE%BE%E5%A4%87",
+          "observation": "Verified coil/pipe process-cycle structure."
+        }
+      ]
+    }
+  ]
+}

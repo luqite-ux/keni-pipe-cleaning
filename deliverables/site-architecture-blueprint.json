@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "templateFamily": "industrial-machinery",
+  "navigation": [
+    {
+      "label": "Home",
+      "route": "/",
+      "level": 1,
+      "source": "standard-site-map",
+      "referencePeer": "ultracleantech.com"
+    },
+    {
+      "label": "Products",
+      "route": "/products",
+      "level": 1,
+      "source": "产品信息!R4:R7",
+      "referencePeer": "ultracleantech.com"
+    },
+    {
+      "label": "Inner-Wall Cleaning",
+      "route": "/products?category=steel-pipe-inner-wall-cleaning-equipment",
+      "level": 2,
+      "source": "产品信息!C4:C6",
+      "referencePeer": "ultracleantech.com"
+    },
+    {
+      "label": "Outer-Wall Cleaning",
+      "route": "/products?category=steel-pipe-outer-wall-cleaning-equipment",
+      "level": 2,
+      "source": "产品信息!C7",
+      "referencePeer": "bvl-cleaning.com"
+    },
+    {
+      "label": "Solutions",
+      "route": "/solutions",
+      "level": 1,
+      "source": "企业资料!R15",
+      "referencePeer": "hps-pigging.com"
+    },
+    {
+      "label": "Capabilities",
+      "route": "/capabilities",
+      "level": 1,
+      "source": "企业资料!R16:R18",
+      "referencePeer": "bvl-cleaning.com"
+    },
+    {
+      "label": "Certifications",
+      "route": "/certifications",
+      "level": 1,
+      "source": "企业资料!R15,R19",
+      "referencePeer": "hemogmbh.de"
+    },
+    {
+      "label": "Services",
+      "route": "/services",
+      "level": 1,
+      "source": "企业资料!R8(#5),R15",
+      "referencePeer": "bvl-cleaning.com"
+    },
+    {
+      "label": "About",
+      "route": "/about",
+      "level": 1,
+      "source": "企业资料!R3:R15",
+      "referencePeer": "hemogmbh.de"
+    },
+    {
+      "label": "FAQ",
+      "route": "/faq",
+      "level": 1,
+      "source": "FAQ问题!R4:R29",
+      "referencePeer": "ultracleantech.com"
+    },
+    {
+      "label": "News",
+      "route": "/news",
+      "level": 1,
+      "source": "articles-schema-ready",
+      "referencePeer": "hemogmbh.de"
+    },
+    {
+      "label": "Contact",
+      "route": "/contact",
+      "level": 1,
+      "source": "企业资料!R4:R7",
+      "referencePeer": "hps-pigging.com"
+    }
+  ],
+  "productTaxonomy": [
+    {
+      "customerProduct": "KNG-RB-120 High-Speed Reciprocating Brush Inner-Wall Cleaning System",
+      "category": "Steel Pipe Inner-Wall Cleaning Equipment",
+      "route": "/products/kng-rb-120",
+      "source": "产品信息!R4"
+    },
+    {
+      "customerProduct": "KNG-GC Polymer Sponge-Ball Degreasing & Flushing System (GC Process)",
+      "category": "Steel Pipe Inner-Wall Cleaning Equipment",
+      "route": "/products/kng-gc",
+      "source": "产品信息!R5"
+    },
+    {
+      "customerProduct": "KNN6-35 Small-Bore Steel Pipe Inner-Wall Automatic Cleaning Machine",
+      "category": "Steel Pipe Inner-Wall Cleaning Equipment",
+      "route": "/products/knn6-35",
+      "source": "产品信息!R6"
+    },
+    {
+      "customerProduct": "KNWZ6-45 In-line Stainless Steel Pipe Outer-Wall Cleaning Machine",
+      "category": "Steel Pipe Outer-Wall Cleaning Equipment",
+      "route": "/products/knwz6-45",
+      "source": "产品信息!R7"
+    }
+  ],
+  "homepageSections": [
+    {
+      "sectionId": "sec-hero",
+      "type": "hero-carousel",
+      "informationGain": "3-slide precision pipe cleaning positioning (inner-wall reciprocating, coil pigging, outer-wall rinse & live sample trials)",
+      "purpose": "Establish KNG inner/outer precision tube cleaning authority and drive immediate buyer navigation to systems or sample trial requests.",
+      "factSource": "企业资料!R15, 产品信息!R4:R7",
+      "contentType": "hero_carousel",
+      "desktopStrategy": "Full-width 640px banner slider with left/right directional negative safe zone overlays and manual Prev/Next/Pause controls.",
+      "mobile390Strategy": "Stacked visual banner card above solid dark/light copy panel with 44px touch controls and zero overflow.",
+      "componentDecision": "original-hero-motion",
+      "referencePeers": [
+        "hemogmbh.de",
+        "hps-pigging.com"
+      ]
+    },
+    {
+      "sectionId": "sec-kpi-strip",
+      "type": "metrics-counter",
+      "informationGain": "Quantified enterprise baseline metrics: 2014 founding, 600 sqm plant, phi 6-120 mm bore coverage, 15 granted national patents, >=98% target cleanliness",
+      "purpose": "Give overseas industrial buyers immediate verifiable engineering scale.",
+      "factSource": "企业资料!R4,R15,R16,R19",
+      "contentType": "kpi_counter",
+      "desktopStrategy": "5-column dark navy contrast band (#0B1F33) with tabular count-up animation via original-counter-motion.",
+      "mobile390Strategy": "2-column responsive metric grid with instant readable values under reduced motion.",
+      "componentDecision": "original-counter-motion",
+      "referencePeers": [
+        "hemogmbh.de"
+      ]
+    },
+    {
+      "sectionId": "sec-categories",
+      "type": "category-selector",
+      "informationGain": "Equipment category cards + Interactive Tube Cleaning System Matcher (tube geometry, bore ID, alloy, oil/oxide contaminant -> exact KNG model)",
+      "purpose": "Help engineers pick the right cleaning method in under 15 seconds.",
+      "factSource": "产品信息!R4:R7, 企业资料!R8, FAQ!R10",
+      "contentType": "category_grid_and_finder",
+      "desktopStrategy": "Pure #ffffff white surface cards with 4:3 0px-gutter machine imagery + interactive 3-step bore matcher panel.",
+      "mobile390Strategy": "Single-column stacked cards + swipe-free touch filter pills.",
+      "componentDecision": "original-hover-motion",
+      "referencePeers": [
+        "ultracleantech.com",
+        "bvl-cleaning.com"
+      ]
+    },
+    {
+      "sectionId": "sec-featured-systems",
+      "type": "featured-products",
+      "informationGain": "All 4 verified Ningbo Keni cleaning systems with real machine photos, technical spec pills, MOQ, and 1-click Quote Cart integration",
+      "purpose": "Direct comparison and RFQ basket selection across all 4 core machines.",
+      "factSource": "产品信息!R4:R7",
+      "contentType": "product_grid_plus_focus_carousel",
+      "desktopStrategy": "2x2 / 4-column #ffffff white product cards (0px gutter, 4:3 full-bleed photos) + interactive Product Focus drawer via original-cards-motion.",
+      "mobile390Strategy": "Single-column clean cards with sticky spec badges and Add-to-Quote action.",
+      "componentDecision": "original-cards-motion",
+      "referencePeers": [
+        "ultracleantech.com",
+        "bvl-cleaning.com"
+      ]
+    },
+    {
+      "sectionId": "sec-why-us-bento",
+      "type": "engineering-bento",
+      "informationGain": "3 core proprietary technologies (FSB reciprocating brush, GC sponge-ball PIG, HC hydrodynamic flushing) paired with in-house CNC machining & QC lab instruments",
+      "purpose": "Prove full-stack in-house manufacturing, self-machined precision components, and 100% 0.7-1.0 MPa factory acceptance testing.",
+      "factSource": "企业资料!R15,R16,R17",
+      "contentType": "bento_cards",
+      "desktopStrategy": "Asymmetrical Bento showcase powered by original-why-us-bento with interactive process inspection tabs.",
+      "mobile390Strategy": "Single-column stacked Bento tiles preserving every engineering metric cleanly.",
+      "componentDecision": "original-why-us-bento",
+      "referencePeers": [
+        "firbimatic.com",
+        "hps-pigging.com"
+      ]
+    },
+    {
+      "sectionId": "sec-certifications",
+      "type": "certifications-rail",
+      "informationGain": "7 individual compliance, qualification & patent cards displayed separately with exact certificate IDs, scopes, and validity dates",
+      "purpose": "Fulfill customer requirement to highlight every qualification and patent individually for audit confidence.",
+      "factSource": "企业资料!R15,R19",
+      "contentType": "individual_certification_cards",
+      "desktopStrategy": "Interactive horizontal rail & filterable card showcase built on original-certificate-motion + Detail Modal on click.",
+      "mobile390Strategy": "Smooth touch rail with explicit Prev/Next buttons and clickable detail sheet.",
+      "componentDecision": "original-certificate-motion",
+      "referencePeers": [
+        "hemogmbh.de"
+      ]
+    },
+    {
+      "sectionId": "sec-applications",
+      "type": "applications-alloys",
+      "informationGain": "Target application industries (semiconductor high-purity lines, aerospace piping, hydraulic conduits) and compatible alloys (austenitic/duplex stainless, titanium, zirconium, nickel, copper)",
+      "purpose": "Connect equipment capability directly to buyer metallurgy and downstream processes (bright annealing, welding, coating).",
+      "factSource": "企业资料!R15, FAQ!R8, 产品信息!R6",
+      "contentType": "industry_alloy_matrix",
+      "desktopStrategy": "Clean 4-sector white card matrix + alloy compatibility table inspired by firbimatic.com & hps-pigging.com.",
+      "mobile390Strategy": "2-column compact industry pills + stacked alloy specifications.",
+      "componentDecision": "original-scroll-motion",
+      "referencePeers": [
+        "firbimatic.com",
+        "hps-pigging.com"
+      ]
+    },
+    {
+      "sectionId": "sec-facility-gallery",
+      "type": "facility-showcase",
+      "informationGain": "7 verified facility bays from 公司环境图.pdf (factory gate, CNC machining, QC desk, stainless manifold bay, logistics, commissioning floor, pretreatment zone)",
+      "purpose": "Provide authentic factory inspection visuals without generic stock photos.",
+      "factSource": "公司环境图.pdf#page=1..7, 企业资料!R16",
+      "contentType": "curated_facility_gallery",
+      "desktopStrategy": "Interactive bay selector & 4:3 clean photography gallery with captions.",
+      "mobile390Strategy": "Single-column bay cards with readable role labels and zero text clipping.",
+      "componentDecision": "original-scroll-motion",
+      "referencePeers": [
+        "hemogmbh.de",
+        "bvl-cleaning.com"
+      ]
+    },
+    {
+      "sectionId": "sec-cooperation-process",
+      "type": "trial-delivery-process",
+      "informationGain": "4-step sample-trial-to-commissioning workflow (Sample Trial -> Line Integration -> 100% 0.7-1.0 MPa Factory Test -> On-site Installation & Support)",
+      "purpose": "Address custom equipment engineering workflow and zero-warranty compliant lifetime spare-parts support.",
+      "factSource": "企业资料!R15,R18, FAQ!R5:R29",
+      "contentType": "process_steps",
+      "desktopStrategy": "4-column numbered engineering timeline with milestone lead times (30-45d standalone / 60-120d line).",
+      "mobile390Strategy": "Vertical numbered engineering timeline with crisp step markers.",
+      "componentDecision": "original-scroll-motion",
+      "referencePeers": [
+        "bvl-cleaning.com",
+        "firbimatic.com"
+      ]
+    },
+    {
+      "sectionId": "sec-grouped-faq",
+      "type": "faq-and-rfq",
+      "informationGain": "Interactive grouped procurement FAQ preview (linking to full 26-item /faq page) + direct RFQ form with 4-digit CAPTCHA",
+      "purpose": "Resolve buyer questions on MOQ, sample trials, lead times, and capture verified technical RFQs.",
+      "factSource": "FAQ问题!R4:R29, 企业资料!R4:R7",
+      "contentType": "grouped_faq_and_rfq",
+      "desktopStrategy": "Left grouped FAQ preview + right RFQ panel with 4-digit image CAPTCHA and direct nbkeni@163.com / phone options.",
+      "mobile390Strategy": "Stacked FAQ accordion above full-width accessible CAPTCHA RFQ form.",
+      "componentDecision": "original-grouped-faq",
+      "referencePeers": [
+        "hps-pigging.com",
+        "ultracleantech.com"
+      ]
+    }
+  ]
+}

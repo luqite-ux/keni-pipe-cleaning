@@ -1,0 +1,46 @@
+{
+  "context": {
+    "projectId": "project-5a60362e-3db4-4c9d-bc1c-0180bf546c44",
+    "runId": "run-16f0e5a6-3258-4dfe-9d36-d6e8e1d4c6a0",
+    "purpose": "build"
+  },
+  "localRequestId": "query-99296134-1040-46f1-81f5-1e33a871839e",
+  "request": {
+    "match": "fuzzy",
+    "sort": "relevance",
+    "limit": "8",
+    "query": "tube pipe cleaning machine industrial equipment",
+    "industry": "Industrial Machinery"
+  },
+  "at": "2026-12-03T00:30:39.650Z",
+  "status": 200,
+  "response": {
+    "total": 0,
+    "limit": 8,
+    "items": [],
+    "meta": {
+      "searchVersion": "fuzzy-v2",
+      "normalizedIndustry": "机械设备与工业自动化",
+      "normalizedRegion": null,
+      "normalizedSort": "relevance",
+      "concepts": [
+        "tube",
+        "pipe",
+        "cleaning"
+      ],
+      "rawTerms": [
+        "tube",
+        "pipe",
+        "cleaning"
+      ],
+      "ignoredGenericTerms": true,
+      "matchDetails": [],
+      "experimental": true,
+      "requestId": "query-99296134-1040-46f1-81f5-1e33a871839e",
+      "traceStatus": "recorded",
+      "responseHash": "8dce4544daa3b02dce0e8935a0c7524e575af24335c1e101597aeab9156a0310",
+      "contextStatus": "linked",
+      "transport": "mcp"
+    }
+  }
+}

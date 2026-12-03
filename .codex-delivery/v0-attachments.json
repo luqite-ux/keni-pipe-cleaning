@@ -1,0 +1,125 @@
+{
+  "attachments": [
+    {
+      "role": "brand-logo-dark",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\kng-logo-dark.png",
+      "sourceName": "kng-logo-dark.png",
+      "bytes": 13655,
+      "sha256": "930d3de62be8d510de803b8d840920ab75dcf4f002bd5a049fc5327cba702f8b",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/01-930d3de62be8.png",
+      "getStatus": 200,
+      "contentType": "image/png",
+      "remoteSha256": "930d3de62be8d510de803b8d840920ab75dcf4f002bd5a049fc5327cba702f8b"
+    },
+    {
+      "role": "brand-logo-light",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\kng-logo-light.png",
+      "sourceName": "kng-logo-light.png",
+      "bytes": 14077,
+      "sha256": "ea65544eb4b3656cd8b8fadbbdadc68d7b33f8f77a9367bc4fa9a3bad8c915f5",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/02-ea65544eb4b3.png",
+      "getStatus": 200,
+      "contentType": "image/png",
+      "remoteSha256": "ea65544eb4b3656cd8b8fadbbdadc68d7b33f8f77a9367bc4fa9a3bad8c915f5"
+    },
+    {
+      "role": "mandatory-banner-1",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\banner-1.jpg",
+      "sourceName": "banner-1.jpg",
+      "bytes": 603789,
+      "sha256": "4a935bc3bf39cf1a4382488465e7509b336a01be01a068cd63892f683c0853d7",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/03-4a935bc3bf39.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "4a935bc3bf39cf1a4382488465e7509b336a01be01a068cd63892f683c0853d7"
+    },
+    {
+      "role": "mandatory-banner-2",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\banner-2.jpg",
+      "sourceName": "banner-2.jpg",
+      "bytes": 543981,
+      "sha256": "f102a941b3b647c9ffb699af1d0b0556853b8723f83d24a87399a62bf1b8b16d",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/04-f102a941b3b6.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "f102a941b3b647c9ffb699af1d0b0556853b8723f83d24a87399a62bf1b8b16d"
+    },
+    {
+      "role": "mandatory-banner-3",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\banner-3.jpg",
+      "sourceName": "banner-3.jpg",
+      "bytes": 572264,
+      "sha256": "2bcd7e48987d5ae4d5c7449e3a4537e1614064eb911719431da2e35214f71e4f",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/05-2bcd7e48987d.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "2bcd7e48987d5ae4d5c7449e3a4537e1614064eb911719431da2e35214f71e4f"
+    },
+    {
+      "role": "representative-product-kng-rb-120",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\kng-rb-120-clean.jpg",
+      "sourceName": "kng-rb-120-clean.jpg",
+      "bytes": 325737,
+      "sha256": "c7ab02a9bc95be9fd2838dea00da9d2575490ac89954b9c149306129b5c77bea",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/06-c7ab02a9bc95.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "c7ab02a9bc95be9fd2838dea00da9d2575490ac89954b9c149306129b5c77bea"
+    },
+    {
+      "role": "representative-product-kng-gc",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\kng-gc.jpg",
+      "sourceName": "kng-gc.jpg",
+      "bytes": 273949,
+      "sha256": "5166c52c8a6f75b54a6c456442f32d511d2b0847eb062b13c29bbbf434058100",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/07-5166c52c8a6f.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "5166c52c8a6f75b54a6c456442f32d511d2b0847eb062b13c29bbbf434058100"
+    },
+    {
+      "role": "representative-product-knn6-35",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\knn6-35.jpg",
+      "sourceName": "knn6-35.jpg",
+      "bytes": 272341,
+      "sha256": "e4fee16810e95087aa99d5cb58aaaf222bdc74cc6434d08bd72923b349f43b95",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/08-e4fee16810e9.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "e4fee16810e95087aa99d5cb58aaaf222bdc74cc6434d08bd72923b349f43b95"
+    },
+    {
+      "role": "representative-product-knwz6-45",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\knwz6-45.jpg",
+      "sourceName": "knwz6-45.jpg",
+      "bytes": 367759,
+      "sha256": "a9758071b9ebb61115e5ac4b138cbf8501e91609794649017b837a449a2874ec",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/09-a9758071b9eb.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "a9758071b9ebb61115e5ac4b138cbf8501e91609794649017b837a449a2874ec"
+    },
+    {
+      "role": "facility-gate",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\facility-01-v0.jpg",
+      "sourceName": "facility-01-v0.jpg",
+      "bytes": 290920,
+      "sha256": "82050db0e777a676a5077e8e9f16ae3e96837745517eb644c0ebfbcdad3f76f1",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/10-82050db0e777.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "82050db0e777a676a5077e8e9f16ae3e96837745517eb644c0ebfbcdad3f76f1"
+    },
+    {
+      "role": "facility-assembly",
+      "path": "d:\\Cursor\\Grand\\huanqiu-admin\\.delivery-state\\keni-pipe-cleaning\\prepared-assets\\facility-06-v0.jpg",
+      "sourceName": "facility-06-v0.jpg",
+      "bytes": 475119,
+      "sha256": "a7d324dff44b34a0c4cea1279e2889e4b0c7be7df8d89df00a1c89b1cf263438",
+      "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning/v0-input/11-a7d324dff44b.jpg",
+      "getStatus": 200,
+      "contentType": "image/jpeg",
+      "remoteSha256": "a7d324dff44b34a0c4cea1279e2889e4b0c7be7df8d89df00a1c89b1cf263438"
+    }
+  ]
+}

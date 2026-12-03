@@ -1,0 +1,44 @@
+{
+  "context": {
+    "projectId": "project-5a60362e-3db4-4c9d-bc1c-0180bf546c44",
+    "runId": "run-16f0e5a6-3258-4dfe-9d36-d6e8e1d4c6a0",
+    "purpose": "build"
+  },
+  "scope": "current-run-only",
+  "otherRunIds": [],
+  "checkedAt": "2026-12-03T00:50:31.796Z",
+  "complete": false,
+  "issues": [
+    "DELIVERY_UNRECORDED"
+  ],
+  "pending": 0,
+  "failedQueryCount": 0,
+  "queries": [
+    {
+      "receiptPath": "D:\\Cursor\\Grand\\dulizhan\\keni-pipe-cleaning\\deliverables\\case-query-query-99296134-1040-46f1-81f5-1e33a871839e.json",
+      "requestId": "query-99296134-1040-46f1-81f5-1e33a871839e",
+      "request": {
+        "match": "fuzzy",
+        "sort": "relevance",
+        "limit": "8",
+        "query": "tube pipe cleaning machine industrial equipment",
+        "industry": "Industrial Machinery"
+      },
+      "status": 200,
+      "traceStatus": "recorded",
+      "decision": "none",
+      "decisionSent": true,
+      "caseSlugs": [],
+      "reason": "Legacy CLI case search returned 0 items; adopted reusable motion/UI components and industrial benchmarks via migrated-settings_anli_library MCP plus the 5 customer peer references.",
+      "externalReferences": [
+        "https://ultracleantech.com/our-products/",
+        "https://hemogmbh.de",
+        "https://www.bvl-cleaning.com/en/cleaning-systems",
+        "https://www.hps-pigging.com/who-we-work-with/chemicals/",
+        "https://www.firbimatic.com/cn/%E4%BA%A7%E5%93%81/%E5%BC%82%E5%9E%8B%E7%AE%A1%E5%92%8C%E7%89%B9%E6%AE%8A%E9%83%A8%E4%BB%B6%E6%B8%85%E6%B4%97%E8%AE%BE%E5%A4%87"
+      ]
+    }
+  ],
+  "deliveries": [],
+  "note": "Current run only; other runs are not certified. Adoption is agent-reported, not Owner acceptance or proven design improvement."
+}

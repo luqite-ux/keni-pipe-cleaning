@@ -1,0 +1,72 @@
+import type { Metadata, Viewport } from 'next'
+import { Archivo, Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+import { QuoteProvider } from '@/components/quote-provider'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const archivo = Archivo({
+  subsets: ['latin'],
+  variable: '--font-archivo',
+  weight: ['500', '600', '700', '800'],
+})
+
+export const metadata: Metadata = {
+  title: {
+    default: 'KNG Precision Pipe Cleaning | Ningbo Keni Pipe Cleaning Technology Co., Ltd.',
+    template: '%s | KNG Precision Pipe Cleaning',
+  },
+  description:
+    'Ningbo Keni Pipe Cleaning Technology Co., Ltd. (KNG) manufactures precision metal pipe inner-wall and outer-wall cleaning equipment for semiconductor, aerospace, hydraulic and specialty alloy tubing.',
+  icons: {
+    icon: [
+      { url: '/brand/kng-favicon.svg', type: 'image/svg+xml' },
+      { url: '/brand/kng-favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/brand/kng-apple-180.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+    },
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0B1F33',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" className="bg-background">
+      <body className={`${inter.variable} ${archivo.variable} font-sans antialiased`}>
+        <QuoteProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </QuoteProvider>
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}
