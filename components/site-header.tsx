@@ -15,6 +15,7 @@ export function SiteHeader() {
   const [mega, setMega] = useState(false)
   const [mobile, setMobile] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const hoverOpenAt = useRef(0)
 
   useEffect(() => {
     setMega(false)
@@ -29,10 +30,17 @@ export function SiteHeader() {
 
   const openMega = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
+    hoverOpenAt.current = Date.now()
     setMega(true)
   }
   const closeMega = () => {
     closeTimer.current = setTimeout(() => setMega(false), 120)
+  }
+  const toggleMegaByClick = () => {
+    setMega((prev) => {
+      if (prev && Date.now() - hoverOpenAt.current < 400) return true
+      return !prev
+    })
   }
 
   return (
@@ -69,7 +77,7 @@ export function SiteHeader() {
                       type="button"
                       aria-expanded={mega}
                       aria-controls="mega-menu"
-                      onClick={() => setMega((v) => !v)}
+                      onClick={toggleMegaByClick}
                       className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring ${active || mega ? 'text-primary' : 'text-navy'}`}
                     >
                       {n.label}
