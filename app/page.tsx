@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Mail, Phone } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { KpiBar } from '@/components/kpi-bar'
 import { TubeMatcher } from '@/components/tube-matcher'
@@ -159,19 +159,60 @@ export default async function HomePage() {
       </section>
 
       <section className="bg-navy">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-2 lg:px-8">
-          <div className="flex flex-col gap-5 text-white">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan">Request for quotation</p>
-            <h2 className="text-balance font-display text-3xl font-extrabold sm:text-4xl">Send your samples and specifications</h2>
-            <p className="leading-relaxed text-slate-300">
-              Our engineers reply with a machine recommendation and trial plan. Prefer to talk? Call or email us directly.
-            </p>
-            <a href={`tel:${COMPANY.mobiles[0].replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-cyan">
-              <Phone className="h-5 w-5 text-cyan" aria-hidden="true" /> {COMPANY.mobiles.join(' / ')}
-            </a>
-            <a href={`mailto:${tenant.contactEmail}`} className="flex items-center gap-3 hover:text-cyan">
-              <Mail className="h-5 w-5 text-cyan" aria-hidden="true" /> {tenant.contactEmail}
-            </a>
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 py-20 lg:grid-cols-2 lg:px-8">
+          <div className="flex flex-col justify-between gap-7 text-white">
+            <div className="flex flex-col gap-4">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan">Request for quotation</p>
+              <h2 className="text-balance font-display text-3xl font-extrabold sm:text-4xl">Send your samples and specifications</h2>
+              <p className="leading-relaxed text-slate-300">
+                Our engineering team evaluates your tube geometry and residue profile, recommends a matching KNG machine, and outlines a sample trial wash plan.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan">What to include for a fast quote</p>
+              <ul className="mt-3.5 grid gap-2.5 text-sm text-slate-200 sm:grid-cols-2">
+                {[
+                  'Tube alloy & surface (inner / outer wall)',
+                  'Bore ID / OD & length (straight or coiled)',
+                  'Oil, drawing residue & cleanliness target',
+                  'Whether sample tubes are ready for trial wash',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { val: '1 Set', label: 'Minimum order' },
+                { val: '30–45 d', label: 'Standalone build' },
+                { val: '0.7–1.0 MPa', label: 'Factory pressure test' },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-3">
+                  <p className="font-display text-lg font-extrabold text-white sm:text-xl">{stat.val}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-sm text-slate-200">
+              <a href={`tel:${COMPANY.mobiles[0].replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-cyan">
+                <Phone className="h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <span>{COMPANY.mobiles.join(' / ')} · Landline {COMPANY.landline}</span>
+              </a>
+              <a href={`mailto:${tenant.contactEmail}`} className="flex items-center gap-3 hover:text-cyan">
+                <Mail className="h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <span>{tenant.contactEmail}</span>
+              </a>
+              <p className="flex items-start gap-3 text-slate-300">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <span>{COMPANY.address}</span>
+              </p>
+            </div>
           </div>
           <div className="min-w-0 rounded-xl border border-border bg-white p-5 text-foreground sm:p-6">
             <InquiryForm idPrefix="home" compact />
