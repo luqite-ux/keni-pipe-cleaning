@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { getBackendProductBySlug, getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
 import { buildB2BProductSchema, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { clampSeoText } from '@/lib/seo-host-guard'
 import { adapterConfig, loadEntryRedirect } from '@/lib/site-content/site-content'
 import { PageHero } from '@/components/page-hero'
 import { AddToQuote, ProductCard } from '@/components/product-card'
@@ -20,7 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const p = await getBackendProductBySlug(slug, 'en')
   if (!p) return {}
-  return { title: p.seoTitle || `${p.code} ${p.name}`, description: p.seoDescription || p.short }
+  const titleText = clampSeoText(p.seoTitle || `${p.code} ${p.name}`, 65)
+  const descText = clampSeoText(p.seoDescription || p.short, 155)
+  return {
+    title: { absolute: titleText },
+    description: descText,
+    alternates: { canonical: `/products/${p.slug}` },
+  }
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,7 +48,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     getTenantSiteData('en'),
   ])
   const related = allProducts.filter((x) => x.slug !== p.slug).slice(0, 3)
-  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'kenipipecleaning.com'
   const baseUrl = host.startsWith('http') ? host.replace(/\/+$/, '') : `https://${host}`
 
   const breadcrumbSchema = buildBreadcrumbSchema([

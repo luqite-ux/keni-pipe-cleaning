@@ -5,6 +5,7 @@ import { CertGrid } from '@/components/cert-grid'
 export const metadata: Metadata = {
   title: 'Certifications & Patents',
   description: 'National High-Tech Enterprise, ISO 9001:2015, GB/T 29490 IP management, AAA credit honors, KNG trademark and 15 granted patents.',
+  alternates: { canonical: '/certifications' },
 }
 
 export default function CertificationsPage() {

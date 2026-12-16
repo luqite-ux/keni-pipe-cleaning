@@ -54,7 +54,7 @@ export function InquiryForm({
       onSent?.()
       router.push('/thank-you')
     } catch {
-      setError('Sorry, your request could not be sent. Please email nbkeni@163.com instead.')
+      setError('Sorry, your request could not be sent. Please email info@kenipipecleaning.com instead.')
       setRefreshKey((k) => k + 1)
     } finally {
       setBusy(false)

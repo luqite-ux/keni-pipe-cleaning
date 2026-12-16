@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { COMPANY, IMG, NAV } from '@/lib/site'
 import type { Product } from '@/lib/types'
 
-export function SiteFooter({ products }: { products: Product[] }) {
+export function SiteFooter({ products, contactEmail }: { products: Product[]; contactEmail?: string }) {
+  const displayEmail = contactEmail?.trim() || COMPANY.email
   return (
     <footer className="bg-navy text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -54,8 +55,8 @@ export function SiteFooter({ products }: { products: Product[] }) {
           <a href={`tel:${COMPANY.landline}`} className="hover:text-cyan">
             Landline {COMPANY.landline}
           </a>
-          <a href={`mailto:${COMPANY.email}`} className="hover:text-cyan">
-            {COMPANY.email}
+          <a href={`mailto:${displayEmail}`} className="hover:text-cyan">
+            {displayEmail}
           </a>
         </address>
       </div>

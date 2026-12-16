@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { getArticleBySlug, getTenantSiteData } from '@/lib/data-backend'
 import { buildArticleSchema, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { clampSeoText } from '@/lib/seo-host-guard'
 import { adapterConfig, loadEntryRedirect } from '@/lib/site-content/site-content'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -16,8 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = await getArticleBySlug(slug, 'en')
   if (!article) return { title: 'Article Not Found' }
   return {
-    title: article.seoTitle || article.title,
-    description: (article.seoDescription || article.excerpt || article.title).slice(0, 158),
+    title: { absolute: clampSeoText(article.seoTitle || article.title, 65) },
+    description: clampSeoText(article.seoDescription || article.excerpt || article.title, 155),
+    alternates: { canonical: `/news/${article.slug}` },
     ...(article.seoKeywords?.length ? { keywords: article.seoKeywords } : {}),
   }
 }
@@ -37,7 +39,7 @@ export default async function NewsArticlePage({ params }: Props) {
   }
 
   const tenant = await getTenantSiteData('en')
-  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'kenipipecleaning.com'
   const baseUrl = host.startsWith('http') ? host.replace(/\/+$/, '') : `https://${host}`
 
   const breadcrumbSchema = buildBreadcrumbSchema([

@@ -7,6 +7,7 @@ import { buildFaqPageSchema, serializeJsonLd } from '@/lib/seo-schema'
 export const metadata: Metadata = {
   title: 'FAQ',
   description: 'Answers on product selection, sample trials, cleaning performance, line integration, quality testing and ordering.',
+  alternates: { canonical: '/faq' },
 }
 
 export default function FaqPage() {

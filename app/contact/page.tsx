@@ -3,13 +3,17 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { InquiryForm } from '@/components/inquiry-form'
 import { COMPANY } from '@/lib/site'
+import { getTenantSiteData } from '@/lib/data-backend'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contact KNG for sample trial cleaning and quotations. Phone +86 159 6892 7075, email nbkeni@163.com.',
+  description: 'Contact KNG for sample trial cleaning and quotations. Phone +86 159 6892 7075, email info@kenipipecleaning.com.',
+  alternates: { canonical: '/contact' },
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const tenant = await getTenantSiteData('en')
+  const contactEmail = tenant.contactEmail || COMPANY.email
   return (
     <>
       <PageHero crumb="Contact" eyebrow="Get in touch" title="Request a quotation or sample trial" />
@@ -40,8 +44,8 @@ export default function ContactPage() {
             <Mail className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
             <div>
               <h2 className="font-display text-base font-bold text-navy">Email</h2>
-              <a href={`mailto:${COMPANY.email}`} className="text-sm text-muted-foreground hover:text-primary">
-                {COMPANY.email}
+              <a href={`mailto:${contactEmail}`} className="text-sm text-muted-foreground hover:text-primary">
+                {contactEmail}
               </a>
             </div>
           </div>

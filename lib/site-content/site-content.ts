@@ -1,8 +1,9 @@
 import 'server-only'
 import { cache } from 'react'
-import { cookies } from 'next/headers'
+import { cookies, draftMode } from 'next/headers'
 import { loadSiteSnapshot, loadEntryRedirect, type AdapterConfig } from './transport'
 import { PREVIEW_COOKIE } from './preview-protection'
+import { clampSeoText } from '@/lib/seo-host-guard'
 
 export { PREVIEW_COOKIE, loadEntryRedirect }
 
@@ -15,8 +16,14 @@ export function adapterConfig(): AdapterConfig {
   return { adminUrl, tenantId, domain, integrationKey }
 }
 
+async function getPreviewSession(): Promise<string | null> {
+  const { isEnabled } = await draftMode()
+  if (!isEnabled) return null
+  return (await cookies()).get(PREVIEW_COOKIE)?.value ?? null
+}
+
 export const getSiteContent = cache(async (locale: string) => {
-  const session = (await cookies()).get(PREVIEW_COOKIE)?.value ?? null
+  const session = await getPreviewSession()
   try {
     return await loadSiteSnapshot(adapterConfig(), locale, session)
   } catch (error) {
@@ -29,10 +36,13 @@ export async function siteContentMetadata(path: string, locale: string) {
   const snapshot = await getSiteContent(locale)
   const page = snapshot?.pages.find((p) => p.path === path)
   const seo = page?.modules.find((m) => m.type === 'seo')?.values
-  const preview = Boolean((await cookies()).get(PREVIEW_COOKIE)?.value)
+  const preview = Boolean(await getPreviewSession())
+  const rawTitle = typeof seo?.title === 'string' && seo.title ? seo.title : ''
+  const rawDesc = typeof seo?.description === 'string' && seo.description ? seo.description : ''
   return {
-    ...(typeof seo?.title === 'string' && seo.title ? { title: seo.title } : {}),
-    ...(typeof seo?.description === 'string' && seo.description ? { description: seo.description } : {}),
+    ...(rawTitle ? { title: { absolute: clampSeoText(rawTitle, 65) } } : {}),
+    ...(rawDesc ? { description: clampSeoText(rawDesc, 155) } : {}),
+    alternates: { canonical: path },
     ...(preview ? { robots: { index: false, follow: false } } : {}),
   }
 }

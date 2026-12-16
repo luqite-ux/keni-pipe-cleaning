@@ -17,13 +17,17 @@ const archivo = Archivo({
   weight: ['500', '600', '700', '800'],
 })
 
+const siteDomainRaw = process.env.SITE_CONTENT_DOMAIN?.trim() || 'kenipipecleaning.com'
+const metadataBaseUrl = new URL(siteDomainRaw.startsWith('http') ? siteDomainRaw : `https://${siteDomainRaw}`)
+
 export const metadata: Metadata = {
+  metadataBase: metadataBaseUrl,
   title: {
-    default: 'KNG Precision Pipe Cleaning | Ningbo Keni Pipe Cleaning Technology Co., Ltd.',
-    template: '%s | KNG Precision Pipe Cleaning',
+    default: 'KNG Precision Pipe Cleaning Machines | Ningbo Keni',
+    template: '%s | KNG',
   },
   description:
-    'Ningbo Keni Pipe Cleaning Technology Co., Ltd. (KNG) manufactures precision metal pipe inner-wall and outer-wall cleaning equipment for semiconductor, aerospace, hydraulic and specialty alloy tubing.',
+    'Precision metal pipe inner-wall and outer-wall cleaning machines for φ6–φ120 mm bores, straight tubes to 60 m and coils to 800 m.',
   icons: {
     icon: [
       { url: '/brand/kng-favicon.svg', type: 'image/svg+xml' },
@@ -63,7 +67,7 @@ export default async function RootLayout({
   ])
   const headerMod = findModule(snapshot, '/', 'header')
   const navStyle = typoStyle(headerMod?.styles, 'nav_item')
-  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'kenipipecleaning.com'
   const baseUrl = host.startsWith('http') ? host.replace(/\/+$/, '') : `https://${host}`
   const orgSchema = buildOrganizationAndWebsiteSchema({
     siteUrl: baseUrl,
@@ -94,7 +98,7 @@ export default async function RootLayout({
           </a>
           <SiteHeader products={products} navStyle={navStyle} />
           <main id="main">{children}</main>
-          <SiteFooter products={products} />
+          <SiteFooter products={products} contactEmail={tenant.contactEmail} />
         </QuoteProvider>
         {process.env.NEXT_PUBLIC_TENANT_ID ? (
           <script

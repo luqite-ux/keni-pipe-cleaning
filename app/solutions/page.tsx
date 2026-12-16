@@ -9,6 +9,7 @@ import { getBackendProducts } from '@/lib/data-backend'
 export const metadata: Metadata = {
   title: 'Solutions',
   description: 'Pipe cleaning solutions for semiconductor, aerospace, hydraulic and corrosion-resistant alloy tubing.',
+  alternates: { canonical: '/solutions' },
 }
 
 const SCENARIOS = [

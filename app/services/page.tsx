@@ -7,6 +7,7 @@ import { WorkflowSteps } from '@/components/workflow-steps'
 export const metadata: Metadata = {
   title: 'Services',
   description: 'Sample tube trial cleaning, production line integration, and ongoing spare parts and maintenance support from KNG.',
+  alternates: { canonical: '/services' },
 }
 
 const SERVICES = [

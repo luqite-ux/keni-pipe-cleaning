@@ -25,7 +25,7 @@ export const COMPANY = {
   address: 'No. 192 Miaodai Road, Xiepu Town, Zhenhai District, Ningbo, Zhejiang, China',
   mobiles: ['+86 159 6892 7075', '+86 189 5783 3133'],
   landline: '0574-87602809',
-  email: 'nbkeni@163.com',
+  email: 'info@kenipipecleaning.com',
 }
 
 export const NAV = [

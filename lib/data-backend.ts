@@ -99,7 +99,7 @@ export const getTenantSiteData = unstable_cache(
   async (locale = 'en'): Promise<TenantPublicData> => {
     const tenantId = getTenantId()
     const db = createServerDb()
-    const defaultDomain = process.env.SITE_CONTENT_DOMAIN?.trim() || 'keni-pipe-cleaning.vercel.app'
+    const defaultDomain = process.env.SITE_CONTENT_DOMAIN?.trim() || 'kenipipecleaning.com'
     const fallback: TenantPublicData = {
       id: tenantId,
       name: 'keni-pipe-cleaning',

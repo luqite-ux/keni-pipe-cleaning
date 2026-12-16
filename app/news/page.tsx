@@ -10,6 +10,7 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'News',
   description: 'Company news, engineering updates and industry articles from KNG Precision Pipe Cleaning.',
+  alternates: { canonical: '/news' },
 }
 
 export default async function NewsPage() {

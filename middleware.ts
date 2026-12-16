@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { PREVIEW_COOKIE, protectPreviewResponse } from './lib/site-content/preview-protection'
 import { isServiceGuardExcludedPath, isWebsiteServiceAvailable } from './lib/service-status'
+import { evaluateHostSeoDecision, resolveCanonicalFormalHost } from './lib/seo-host-guard'
 
 const ADMIN_SESSION_COOKIE = 'hq_admin_session'
 const ADMIN_TENANT_COOKIE = 'hq_tenant_id'
@@ -8,6 +9,23 @@ const ADMIN_TENANT_COOKIE = 'hq_tenant_id'
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const hasPreviewCookie = request.cookies.has(PREVIEW_COOKIE)
+
+  const canonicalHost = resolveCanonicalFormalHost(process.env.SITE_CONTENT_DOMAIN || 'kenipipecleaning.com')
+  const seoDecision = evaluateHostSeoDecision({
+    requestHost: request.headers.get('x-forwarded-host') || request.headers.get('host'),
+    canonicalHost,
+    pathname,
+    method: request.method,
+  })
+  if (seoDecision.action === 'redirect_permanent' && seoDecision.targetHost) {
+    const target = request.nextUrl.clone()
+    target.protocol = 'https'
+    target.host = seoDecision.targetHost
+    target.port = ''
+    const redirectRes = NextResponse.redirect(target, seoDecision.statusCode ?? 308)
+    Object.entries(seoDecision.headers).forEach(([k, v]) => redirectRes.headers.set(k, v))
+    return redirectRes
+  }
 
   const isAdminAuthRoute =
     pathname === '/admin/login' ||
@@ -33,6 +51,9 @@ export async function middleware(request: NextRequest) {
   }
 
   const response = NextResponse.next()
+  if (seoDecision.action === 'noindex') {
+    Object.entries(seoDecision.headers).forEach(([k, v]) => response.headers.set(k, v))
+  }
   protectPreviewResponse(response.headers, hasPreviewCookie)
   return response
 }

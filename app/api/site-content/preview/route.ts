@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { draftMode } from 'next/headers'
 import { adapterConfig, PREVIEW_COOKIE } from '@/lib/site-content/site-content'
 import { exchangePreview } from '@/lib/site-content/transport'
 import { allowsPreviewFormOrigin } from '@/lib/site-content/form-origin'
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
       throw new Error('invalid preview input')
     }
     const session = await exchangePreview(config, token)
+    ;(await draftMode()).enable()
     const response = NextResponse.redirect(new URL(path, `https://${config.domain}`), 303)
     Object.entries(privateHeaders).forEach(([key, value]) => response.headers.set(key, value))
     response.cookies.set(PREVIEW_COOKIE, session.session, {

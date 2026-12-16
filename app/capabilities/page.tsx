@@ -7,6 +7,7 @@ import { LAB, MACHINING } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Capabilities',
   description: 'In-house CNC machining, QC laboratory instruments and pre-shipment testing at the KNG plant in Ningbo.',
+  alternates: { canonical: '/capabilities' },
 }
 
 export default function CapabilitiesPage() {

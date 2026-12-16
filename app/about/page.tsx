@@ -8,6 +8,7 @@ import { COMPANY, IMG } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'About',
   description: 'Ningbo Keni Pipe Cleaning Technology Co., Ltd. (KNG), established 2014, builds precision pipe cleaning equipment in Zhenhai, Ningbo.',
+  alternates: { canonical: '/about' },
 }
 
 const TEAM = [

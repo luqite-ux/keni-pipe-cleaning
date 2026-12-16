@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getBackendProducts('en'),
     getPublishedArticles('en'),
   ])
-  const domain = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'keni-pipe-cleaning.vercel.app'
+  const domain = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'kenipipecleaning.com'
   const base = domain.startsWith('http') ? domain.replace(/\/+$/, '') : `https://${domain}`
   const now = new Date()
 
