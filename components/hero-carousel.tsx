@@ -18,6 +18,7 @@ export type HeroOverride = {
 const SLIDES = [
   {
     image: IMG.banner1,
+    alt: 'KNG-RB-120 reciprocating brush pipe inner-wall cleaning system',
     side: 'left' as const,
     tone: 'dark' as const,
     eyebrow: 'Inner-wall cleaning',
@@ -27,6 +28,7 @@ const SLIDES = [
   },
   {
     image: IMG.banner2,
+    alt: 'KNG-GC polymer sponge-ball pipe degreasing and flushing system',
     side: 'right' as const,
     tone: 'light' as const,
     eyebrow: 'GC sponge pigging',
@@ -36,6 +38,7 @@ const SLIDES = [
   },
   {
     image: IMG.banner3,
+    alt: 'KNWZ6-45 in-line stainless steel pipe outer-wall cleaning machine',
     side: 'left' as const,
     tone: 'dark' as const,
     eyebrow: 'Outer-wall cleaning',
@@ -99,7 +102,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                 <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:aspect-auto sm:h-full">
                   <img
                     src={s.image}
-                    alt=""
+                    alt={s.alt}
                     width={1920}
                     height={1080}
                     loading="eager"
