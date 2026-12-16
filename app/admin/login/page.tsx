@@ -1,13 +1,13 @@
-'use client'
+export const dynamic = 'force-dynamic'
 
-import { Suspense, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+type LoginPageProps = {
+  searchParams?: Promise<{ reason?: string; error?: string }>
+}
 
-function LoginForm() {
-  const params = useSearchParams()
-  const [pending, setPending] = useState(false)
-  const reason = params.get('reason')
-  const error = params.get('error')
+export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
+  const params = (await searchParams) ?? {}
+  const reason = typeof params.reason === 'string' ? params.reason : ''
+  const error = typeof params.error === 'string' ? params.error : ''
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-white p-4">
@@ -24,12 +24,7 @@ function LoginForm() {
           </p>
         )}
 
-        <form
-          action="/api/auth/login"
-          method="post"
-          className="space-y-4"
-          onSubmit={() => setPending(true)}
-        >
+        <form action="/api/auth/login" method="post" className="space-y-4">
           {error && (
             <p className="rounded-md border border-destructive/40 bg-white px-3 py-2 text-sm text-destructive">{error}</p>
           )}
@@ -57,21 +52,12 @@ function LoginForm() {
           </div>
           <button
             type="submit"
-            disabled={pending}
-            className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan disabled:opacity-60"
+            className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan"
           >
-            {pending ? 'Signing in...' : 'Sign In'}
+            Sign In
           </button>
         </form>
       </div>
     </div>
-  )
-}
-
-export default function AdminLoginPage() {
-  return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-white text-muted-foreground">Loading...</div>}>
-      <LoginForm />
-    </Suspense>
   )
 }
