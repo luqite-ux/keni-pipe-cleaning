@@ -8,8 +8,8 @@ export function SiteFooter({ products, contactEmail }: { products: Product[]; co
     <footer className="bg-navy text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="flex flex-col gap-4">
-          <Link href="/" aria-label="KNG Precision Pipe Cleaning, home" className="self-start">
-            <img src={IMG.logoLight} alt="KNG Precision Pipe Cleaning" width={188} height={40} loading="lazy" className="h-10 w-auto object-contain" />
+          <Link href="/" aria-label="KENI TUBE — Ningbo Keni Pipe Cleaning Technology, home" className="self-start">
+            <img src={IMG.logoLight} alt="KENI TUBE" width={200} height={40} loading="lazy" className="h-9 w-auto object-contain sm:h-10" />
           </Link>
           <p className="text-sm leading-relaxed">
             Specialist manufacturer of precision metal pipe inner-wall and outer-wall cleaning equipment, established 2014.

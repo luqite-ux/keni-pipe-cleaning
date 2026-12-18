@@ -22,7 +22,7 @@ export function AddToQuote({ product, className = '' }: { product: Product; clas
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:shadow-[0_20px_40px_-20px_rgba(2,132,199,0.45)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:shadow-[0_20px_40px_-20px_rgba(217,50,11,0.35)]">
       <Link href={`/products/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-white" aria-label={`${product.code} details`}>
         <img
           src={product.image}

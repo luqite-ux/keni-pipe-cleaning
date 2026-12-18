@@ -36,14 +36,14 @@ export function KpiBar() {
           {KPIS.map((k) => (
             <div key={k.label} className="relative flex flex-col gap-1 border-b border-white/10 px-2 py-6 md:border-b-0 md:border-l md:px-5 lg:px-6 md:first:border-l-0">
               <p className="whitespace-nowrap font-display text-2xl font-extrabold tabular-nums text-white sm:text-3xl lg:text-[2rem]">
-                <span className="text-cyan">{k.prefix}</span>
+                <span>{k.prefix}</span>
                 <CountUp to={k.value} active={seen} />
-                <span className="text-cyan">{k.suffix}</span>
+                <span>{k.suffix}</span>
               </p>
-              <p className="text-xs font-medium uppercase tracking-widest text-slate-300">{k.label}</p>
+              <p className="text-xs font-medium uppercase tracking-widest text-zinc-400">{k.label}</p>
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-0.5 bg-cyan transition-[width] duration-[1600ms] ease-out"
+                className="absolute bottom-0 left-0 h-0.5 bg-primary transition-[width] duration-[1600ms] ease-out"
                 style={{ width: seen ? '100%' : '0%' }}
               />
             </div>

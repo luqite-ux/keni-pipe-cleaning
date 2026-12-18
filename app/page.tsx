@@ -136,7 +136,7 @@ export default async function HomePage() {
 
       <section id="sec-featured-systems" className="border-y border-border bg-white">
         <div className="mx-auto max-w-7xl px-4 py-20 lg:px-8">
-          <SectionHead eyebrow="Inside the plant" title="Seven bays across 600 m² in Zhenhai, Ningbo" text="Scroll through the real workshop where each KNG machine is machined, assembled and tested." />
+          <SectionHead eyebrow="Inside the plant" title="Five bays across 600 m² in Zhenhai, Ningbo" text="Scroll through the real workshop where each KNG machine is machined, assembled and tested." />
           <FacilityChapters />
         </div>
       </section>

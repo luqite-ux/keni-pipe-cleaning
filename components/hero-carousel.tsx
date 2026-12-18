@@ -30,7 +30,7 @@ const SLIDES = [
     image: IMG.banner2,
     alt: 'KNG-GC polymer sponge-ball pipe degreasing and flushing system',
     side: 'right' as const,
-    tone: 'light' as const,
+    tone: 'dark' as const,
     eyebrow: 'GC sponge pigging',
     title: 'Degrease coiled pipe up to 800 m',
     text: 'Fluid-driven polymer sponge balls and phosphorus-free degreaser reverse automatically on pressure feedback.',
@@ -86,7 +86,6 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
         <div className="relative sm:h-[38rem] lg:h-[44rem]">
           {slides.map((s, idx) => {
             const active = idx === i
-            const light = s.tone === 'light'
             const isHeroFirst = idx === 0
             return (
               <div
@@ -103,29 +102,25 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                   <img
                     src={s.image}
                     alt={s.alt}
-                    width={1920}
-                    height={1080}
+                    width={2400}
+                    height={1000}
                     loading="eager"
                     fetchPriority={isHeroFirst ? 'high' : 'auto'}
-                    className={`h-full w-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
-                      s.side === 'left' ? 'sm:object-[75%_center]' : 'sm:object-[25%_center]'
-                    } ${active ? 'sm:scale-105' : 'sm:scale-100'}`}
+                    className={`h-full w-full object-cover object-center ${
+                      s.side === 'left' ? 'sm:object-[70%_center]' : 'sm:object-[30%_center]'
+                    }`}
                   />
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 hidden sm:block ${
-                      light
-                        ? 'bg-gradient-to-l from-white/95 via-white/80 to-transparent'
-                        : s.side === 'left' && idx === 0
-                          ? 'bg-gradient-to-r from-[#0B1F33] via-[#0B1F33]/80 to-transparent'
-                          : 'bg-gradient-to-r from-[#1c232b] via-[#1c232b]/80 to-transparent'
+                      s.side === 'right'
+                        ? 'bg-gradient-to-l from-[#14171A]/90 via-[#14171A]/55 to-transparent'
+                        : 'bg-gradient-to-r from-[#14171A]/90 via-[#14171A]/55 to-transparent'
                     }`}
                   />
                 </div>
                 <div
-                  className={`relative z-10 w-full px-5 pb-20 pt-6 sm:mx-auto sm:flex sm:h-full sm:max-w-[96rem] sm:items-center sm:bg-transparent sm:px-6 sm:py-0 lg:px-12 xl:px-16 ${
-                    light ? 'bg-white' : idx === 0 ? 'bg-[#0B1F33]' : 'bg-[#1c232b]'
-                  }`}
+                  className={`relative z-10 w-full px-5 pb-20 pt-6 sm:mx-auto sm:flex sm:h-full sm:max-w-[96rem] sm:items-center sm:bg-transparent sm:px-6 sm:py-0 lg:px-12 xl:px-16 bg-[#14171A]`}
                 >
                   <div
                     className={`flex max-w-xl flex-col gap-4 sm:gap-5 ${s.side === 'right' ? 'sm:ml-auto sm:max-w-md lg:max-w-lg' : ''} ${active ? 'sm:animate-in sm:fade-in sm:slide-in-from-bottom-4 sm:duration-700' : ''}`}
@@ -133,7 +128,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                     <p
                       style={isHeroFirst ? heroOverride?.eyebrowStyle : undefined}
                       data-hq-typo={isHeroFirst ? 'home.hero.eyebrow' : undefined}
-                      className={`hq-typo text-xs font-bold uppercase tracking-[0.25em] ${light ? 'text-[#0066B3]' : 'text-cyan'}`}
+                      className="hq-typo text-xs font-bold uppercase tracking-[0.25em] text-cyan"
                     >
                       {s.eyebrow}
                     </p>
@@ -141,21 +136,19 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                       <h1
                         style={heroOverride?.titleStyle}
                         data-hq-typo="home.hero.title"
-                        className={`hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-[#0B1F33]' : 'text-white'}`}
+                        className="hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
                       >
                         {s.title}
                       </h1>
                     ) : (
-                      <p
-                        className={`text-balance font-display text-3xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl ${light ? 'text-[#0B1F33]' : 'text-white'}`}
-                      >
+                      <p className="text-balance font-display text-3xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
                         {s.title}
                       </p>
                     )}
                     <p
                       style={isHeroFirst ? heroOverride?.bodyStyle : undefined}
                       data-hq-typo={isHeroFirst ? 'home.hero.body' : undefined}
-                      className={`hq-typo text-pretty text-sm leading-relaxed sm:text-lg ${light ? 'text-[#0B1F33]/90' : 'text-slate-200'}`}
+                      className="hq-typo text-pretty text-sm leading-relaxed text-zinc-200 sm:text-lg"
                     >
                       {s.text}
                     </p>
@@ -170,7 +163,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                       <Link
                         href="/contact"
                         tabIndex={active ? 0 : -1}
-                        className={`inline-flex h-11 items-center rounded-md border px-5 text-sm font-semibold transition-colors sm:h-12 sm:px-6 ${light ? 'border-navy text-navy hover:bg-navy hover:text-white' : 'border-white/60 text-white hover:bg-white hover:text-navy'}`}
+                        className="inline-flex h-11 items-center rounded-md border border-white/60 px-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-navy sm:h-12 sm:px-6"
                       >
                         Request a sample trial
                       </Link>

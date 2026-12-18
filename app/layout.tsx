@@ -30,11 +30,10 @@ export const metadata: Metadata = {
     'Precision metal pipe inner-wall and outer-wall cleaning machines for φ6–φ120 mm bores, straight tubes to 60 m and coils to 800 m.',
   icons: {
     icon: [
-      { url: '/brand/kng-favicon.svg', type: 'image/svg+xml' },
-      { url: '/brand/kng-favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/brand/keni-favicon-64.png', sizes: '64x64', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: [{ url: '/brand/kng-apple-180.png', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/brand/keni-apple-180.png', sizes: '180x180', type: 'image/png' }],
     shortcut: ['/favicon.ico'],
   },
   robots: {
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B1F33',
+  themeColor: '#14171A',
   width: 'device-width',
   initialScale: 1,
 }

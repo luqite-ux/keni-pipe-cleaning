@@ -1,11 +1,11 @@
 const R2 = 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni-pipe-cleaning'
 
 export const IMG = {
-  logoDark: `${R2}/brand/kng-logo-dark.svg`,
-  logoLight: `${R2}/brand/kng-logo-light.svg`,
-  banner1: `${R2}/banners/banner-1.jpg`,
-  banner2: `${R2}/banners/banner-2.jpg`,
-  banner3: `${R2}/banners/banner-3.jpg`,
+  logoDark: `${R2}/brand/keni-logo-dark.png`,
+  logoLight: `${R2}/brand/keni-logo-light.png`,
+  banner1: `${R2}/banners/banner-1-hd.jpg`,
+  banner2: `${R2}/banners/banner-2-hd.jpg`,
+  banner3: `${R2}/banners/banner-3-hd.jpg`,
   rb120: `${R2}/products/kng-rb-120.jpg`,
   gc: `${R2}/products/kng-gc.jpg`,
   knn: `${R2}/products/knn6-35.jpg`,
@@ -141,39 +141,29 @@ export const CERTS: Cert[] = [
 
 export const BAYS = [
   {
-    title: 'Plant Entrance & Machining Bay',
+    title: 'Machining Workshop',
     image: IMG.gate,
-    text: 'The 600 m² plant at Xiepu Town opens directly onto our fabrication and machining workspace for precision pipe cleaning lines.',
+    text: 'Equipped with an 850 machining center, wire EDM, CNC lathes, milling machines and sandblasting equipment for in-house frames and precision parts.',
   },
   {
-    title: 'CNC & Gantry Fabrication Bay',
-    image: IMG.machiningBay,
-    text: 'Overhead gantry cranes, our 850 machining center, CNC lathes and wire EDM stations produce structural frames and manifolds.',
-  },
-  {
-    title: 'Stainless Manifold & Actuation Assembly',
-    image: IMG.manifoldBay,
-    text: 'Brushed 304 stainless piping manifolds, pressure gauges and hydraulic tube clamps are fitted and alignment-checked.',
-  },
-  {
-    title: 'Multi-Station Line Commissioning',
-    image: IMG.commissioningBay,
-    text: 'Complete multi-station inner-wall cleaning machines and electrical control cabinets undergo no-load and loaded commissioning.',
-  },
-  {
-    title: 'Surface Pretreatment & Chemical Bay',
-    image: IMG.pretreatmentBay,
-    text: 'Dedicated sandblasting booth and IBC process fluid storage support part surface finishing prior to final assembly.',
-  },
-  {
-    title: 'Control Cabinet Assembly & Crating Bay',
+    title: 'Final Assembly & Commissioning Bay',
     image: IMG.assembly,
-    text: 'PLC control panels, tanks, conveyors and brush drive modules are wired, inspected and crated for shipment.',
+    text: 'Complete pipe cleaning machines, tanks, conveyors and brush drive modules are assembled here and run through no-load and loaded commissioning.',
   },
   {
-    title: 'Sample Trial & Pressure Test Area',
+    title: 'Electrical Control Assembly Area',
+    image: IMG.knn,
+    text: 'Dedicated stations for PLC control cabinets, HMI panels, variable-frequency drives, wiring looms and safety interlock integration.',
+  },
+  {
+    title: 'Inspection & Testing Lab',
+    image: IMG.manifoldBay,
+    text: 'Customer pipe samples undergo trial washes, dimensional checks and cleanliness verification alongside mandatory 0.7–1.0 MPa pressure tests before dispatch.',
+  },
+  {
+    title: 'Spare Parts & Consumables Warehouse',
     image: IMG.inspectionBay,
-    text: 'Customer pipe samples undergo trial washes here, alongside mandatory 0.7–1.0 MPa pressure tests before dispatch.',
+    text: 'Stocked with brushes, polymer sponge balls, process fluids and replacement wear parts to support rapid dispatch and long-term maintenance.',
   },
 ]
 

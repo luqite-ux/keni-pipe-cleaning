@@ -56,7 +56,7 @@ export default function CapabilitiesPage() {
             </li>
           ))}
         </ul>
-        <h2 className="mb-8 font-display text-3xl font-extrabold text-navy">The seven workshop bays</h2>
+        <h2 className="mb-8 font-display text-3xl font-extrabold text-navy">The five workshop bays</h2>
         <FacilityChapters />
       </section>
     </>

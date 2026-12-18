@@ -23,7 +23,7 @@ export function CertGrid({ compact = false }: { compact?: boolean }) {
                 type="button"
                 onClick={() => setActive(c)}
                 aria-haspopup="dialog"
-                className="group flex h-full w-full flex-col gap-3 rounded-xl border border-border bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_40px_-24px_rgba(2,132,199,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="group flex h-full w-full flex-col gap-3 rounded-xl border border-border bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_40px_-24px_rgba(217,50,11,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-white transition-colors group-hover:bg-primary">

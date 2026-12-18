@@ -65,8 +65,8 @@ export function SiteHeader({ products, navStyle }: { products: Product[]; navSty
 
       <div className="border-b border-border bg-white/95 backdrop-blur" onMouseLeave={closeMega}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 lg:px-8">
-          <Link href="/" aria-label="KNG Precision Pipe Cleaning, home" className="shrink-0">
-            <img src={IMG.logoDark} alt="KNG Precision Pipe Cleaning" width={188} height={40} loading="eager" className="h-10 w-auto object-contain" />
+          <Link href="/" aria-label="KENI TUBE — Ningbo Keni Pipe Cleaning Technology, home" className="shrink-0">
+            <img src={IMG.logoDark} alt="KENI TUBE" width={200} height={40} loading="eager" className="h-9 w-auto object-contain sm:h-10" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
