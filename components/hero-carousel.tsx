@@ -106,7 +106,7 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                     height={1000}
                     loading="eager"
                     fetchPriority={isHeroFirst ? 'high' : 'auto'}
-                    className={`h-full w-full object-cover object-center ${
+                    className={`h-full w-full object-cover object-center brightness-[1.28] contrast-[1.06] saturate-[1.08] ${
                       s.side === 'left' ? 'sm:object-[70%_center]' : 'sm:object-[30%_center]'
                     }`}
                   />
@@ -114,8 +114,8 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 hidden sm:block ${
                       s.side === 'right'
-                        ? 'bg-gradient-to-l from-[#14171A]/90 via-[#14171A]/55 to-transparent'
-                        : 'bg-gradient-to-r from-[#14171A]/90 via-[#14171A]/55 to-transparent'
+                        ? 'bg-gradient-to-l from-[#14171A]/48 via-[#14171A]/15 to-transparent'
+                        : 'bg-gradient-to-r from-[#14171A]/48 via-[#14171A]/15 to-transparent'
                     }`}
                   />
                 </div>
@@ -136,12 +136,12 @@ export function HeroCarousel({ heroOverride }: { heroOverride?: HeroOverride } =
                       <h1
                         style={heroOverride?.titleStyle}
                         data-hq-typo="home.hero.title"
-                        className="hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
+                        className="hq-typo text-balance font-display text-3xl font-extrabold leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl"
                       >
                         {s.title}
                       </h1>
                     ) : (
-                      <p className="text-balance font-display text-3xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+                      <p className="text-balance font-display text-3xl font-extrabold leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl">
                         {s.title}
                       </p>
                     )}
