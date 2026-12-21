@@ -1,10 +1,12 @@
 'use client'
 
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Trash2 } from 'lucide-react'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import type { Product } from '@/lib/types'
 import { InquiryForm } from '@/components/inquiry-form'
+import { getLocaleFromPathname, UI_TEXT, type Locale } from '@/lib/i18n'
 
 type QuoteCtx = {
   items: string[]
@@ -24,7 +26,17 @@ export function useQuote() {
   return c
 }
 
-export function QuoteProvider({ children, products }: { children: React.ReactNode; products: Product[] }) {
+export function QuoteProvider({
+  children,
+  productsByLocale,
+}: {
+  children: React.ReactNode
+  productsByLocale: Record<Locale, Product[]>
+}) {
+  const pathname = usePathname() || '/'
+  const locale = getLocaleFromPathname(pathname)
+  const products = productsByLocale[locale]
+  const t = UI_TEXT[locale]
   const [items, setItems] = useState<string[]>([])
   const [open, setOpen] = useState(false)
 
@@ -49,16 +61,12 @@ export function QuoteProvider({ children, products }: { children: React.ReactNod
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="w-full gap-0 overflow-y-auto bg-white p-0 sm:max-w-md">
           <SheetHeader className="border-b border-border bg-navy p-5 text-white">
-            <SheetTitle className="font-display text-xl text-white">Quote Basket</SheetTitle>
-            <SheetDescription className="text-slate-300">
-              Add one or more machines and send a single multi-system request.
-            </SheetDescription>
+            <SheetTitle className="font-display text-xl text-white">{t.basketTitle}</SheetTitle>
+            <SheetDescription className="text-slate-300">{t.basketDesc}</SheetDescription>
           </SheetHeader>
           <div className="flex flex-col gap-5 p-5">
             {selected.length === 0 ? (
-              <p className="rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">
-                Your basket is empty. Add a machine from the product pages, or send a general request below.
-              </p>
+              <p className="rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">{t.basketEmpty}</p>
             ) : (
               <ul className="flex flex-col gap-3">
                 {selected.map((p) => (
@@ -71,7 +79,7 @@ export function QuoteProvider({ children, products }: { children: React.ReactNod
                     <button
                       type="button"
                       onClick={() => remove(p.slug)}
-                      aria-label={`Remove ${p.code} from quote basket`}
+                      aria-label={t.removeFromBasket(p.code)}
                       className="rounded-md p-2 text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />

@@ -4,13 +4,14 @@ import { PageHero } from '@/components/page-hero'
 import { ProductCard } from '@/components/product-card'
 import { Reveal } from '@/components/reveal'
 import { getBackendCategories, getBackendProducts } from '@/lib/data-backend'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Pipe Cleaning Equipment',
   description: 'KNG-RB-120, KNG-GC, KNN6-35 and KNWZ6-45 inner-wall and outer-wall pipe cleaning machines with full specifications.',
-  alternates: { canonical: '/products' },
+  alternates: buildLocaleAlternates('/products', 'en'),
 }
 
 const CATEGORY_ALIASES: Record<string, string> = {

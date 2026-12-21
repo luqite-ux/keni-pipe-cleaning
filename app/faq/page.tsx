@@ -3,11 +3,12 @@ import { PageHero } from '@/components/page-hero'
 import { FaqBrowser } from '@/components/faq-browser'
 import { FAQ_CATEGORIES } from '@/lib/site'
 import { buildFaqPageSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'FAQ',
   description: 'Answers on product selection, sample trials, cleaning performance, line integration, quality testing and ordering.',
-  alternates: { canonical: '/faq' },
+  alternates: buildLocaleAlternates('/faq', 'en'),
 }
 
 export default function FaqPage() {

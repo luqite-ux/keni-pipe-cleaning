@@ -59,11 +59,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const [tenant, products, snapshot] = await Promise.all([
+  const [tenant, productsEn, productsZh, snapshot] = await Promise.all([
     getTenantSiteData('en'),
     getBackendProducts('en'),
+    getBackendProducts('zh'),
     getSiteContent('en'),
   ])
+  const productsByLocale = { en: productsEn, zh: productsZh }
   const headerMod = findModule(snapshot, '/', 'header')
   const navStyle = typoStyle(headerMod?.styles, 'nav_item')
   const host = process.env.SITE_CONTENT_DOMAIN?.trim() || tenant.domain || 'kenipipecleaning.com'
@@ -87,7 +89,7 @@ export default async function RootLayout({
     <html lang="en" className="bg-background">
       <body className={`${inter.variable} ${archivo.variable} font-sans antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgSchema) }} />
-        <QuoteProvider products={products}>
+        <QuoteProvider productsByLocale={productsByLocale}>
           <AnalyticsListener />
           <a
             href="#main"
@@ -95,9 +97,9 @@ export default async function RootLayout({
           >
             Skip to content
           </a>
-          <SiteHeader products={products} navStyle={navStyle} />
+          <SiteHeader productsByLocale={productsByLocale} navStyle={navStyle} />
           <main id="main">{children}</main>
-          <SiteFooter products={products} contactEmail={tenant.contactEmail} />
+          <SiteFooter productsByLocale={productsByLocale} contactEmail={tenant.contactEmail} />
         </QuoteProvider>
         {process.env.NEXT_PUBLIC_TENANT_ID ? (
           <script

@@ -5,11 +5,12 @@ import { Reveal } from '@/components/reveal'
 import { WorkflowSteps } from '@/components/workflow-steps'
 import { INDUSTRIES } from '@/lib/site'
 import { getBackendProducts } from '@/lib/data-backend'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'Solutions',
   description: 'Pipe cleaning solutions for semiconductor, aerospace, hydraulic and corrosion-resistant alloy tubing.',
-  alternates: { canonical: '/solutions' },
+  alternates: buildLocaleAlternates('/solutions', 'en'),
 }
 
 const SCENARIOS = [

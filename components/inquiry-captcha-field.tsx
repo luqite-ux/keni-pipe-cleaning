@@ -1,11 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { RefreshCw } from 'lucide-react'
 import {
   createInquiryCaptchaScope,
   createLatestCaptchaRequestController,
 } from '@/lib/inquiry-captcha-scope'
+import { getLocaleFromPathname, UI_TEXT } from '@/lib/i18n'
 
 type CaptchaResponse = {
   svg: string
@@ -30,6 +32,9 @@ export function InquiryCaptchaField({
   refreshKey = 0,
   className = '',
 }: InquiryCaptchaFieldProps) {
+  const pathname = usePathname() || '/'
+  const locale = getLocaleFromPathname(pathname)
+  const t = UI_TEXT[locale]
   const [scope] = useState(() => createInquiryCaptchaScope())
   const [requests] = useState(() => createLatestCaptchaRequestController())
   const [challenge, setChallenge] = useState<CaptchaResponse | null>(null)
@@ -53,11 +58,11 @@ export function InquiryCaptchaField({
       setChallenge(body)
     } catch {
       if (!requests.isCurrent(request)) return
-      setError('Failed to load verification code. Click Refresh to try again.')
+      setError(t.captchaError)
     } finally {
       if (requests.isCurrent(request)) setLoading(false)
     }
-  }, [requests, scope])
+  }, [requests, scope, t.captchaError])
 
   useEffect(() => {
     void refresh()
@@ -69,7 +74,7 @@ export function InquiryCaptchaField({
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       <label htmlFor={inputId} className="text-sm font-medium text-foreground">
-        Security check
+        {t.captchaLabel}
       </label>
       <div className="flex w-full min-w-0 items-stretch gap-2">
         <div className="flex h-11 w-32 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-white sm:w-36">
@@ -78,7 +83,7 @@ export function InquiryCaptchaField({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(challenge.svg)}`}
-              alt="4-character verification code"
+              alt={t.captchaAlt}
               width={160}
               height={56}
               loading="lazy"
@@ -86,14 +91,14 @@ export function InquiryCaptchaField({
             />
           ) : (
             <span className="px-2 text-center text-xs text-muted-foreground">
-              {loading ? 'Loading...' : 'Unavailable'}
+              {loading ? t.captchaLoading : t.captchaUnavailable}
             </span>
           )}
         </div>
         <button
           type="button"
           onClick={refresh}
-          aria-label="Refresh verification code"
+          aria-label={t.captchaRefresh}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-white text-navy transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -114,18 +119,18 @@ export function InquiryCaptchaField({
           autoCapitalize="characters"
           spellCheck={false}
           inputMode="text"
-          placeholder="4 chars"
+          placeholder={t.captchaPlaceholder}
           aria-describedby={error ? `${inputId}-error` : `${inputId}-hint`}
           className="h-11 w-full min-w-0 flex-1 rounded-md border border-input bg-white px-3 text-sm uppercase tracking-widest text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-60"
         />
       </div>
       {error ? (
-        <p id={`${inputId}-error`} className="text-xs font-medium text-destructive">
+        <p id={`${inputId}-error`} role="alert" className="text-xs font-medium text-destructive">
           {error}
         </p>
       ) : (
         <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
-          Enter the four characters shown above.
+          {t.captchaHint}
         </p>
       )}
     </div>

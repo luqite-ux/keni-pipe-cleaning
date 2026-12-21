@@ -4,11 +4,12 @@ import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { KpiBar } from '@/components/kpi-bar'
 import { COMPANY, IMG } from '@/lib/site'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'About',
   description: 'Ningbo Keni Pipe Cleaning Technology Co., Ltd. (KNG), established 2014, builds precision pipe cleaning equipment in Zhenhai, Ningbo.',
-  alternates: { canonical: '/about' },
+  alternates: buildLocaleAlternates('/about', 'en'),
 }
 
 const TEAM = [

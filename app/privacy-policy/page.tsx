@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/page-hero'
 import { COMPANY } from '@/lib/site'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How Ningbo Keni Pipe Cleaning Technology Co., Ltd. handles enquiry data.',
-  alternates: { canonical: '/privacy-policy' },
+  alternates: buildLocaleAlternates('/privacy-policy', 'en'),
 }
 
 const SECTIONS = [

@@ -3,9 +3,9 @@ const R2 = 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/keni
 export const IMG = {
   logoDark: `${R2}/brand/keni-logo-dark.png`,
   logoLight: `${R2}/brand/keni-logo-light.png`,
-  banner1: `${R2}/banners/banner-1-hd.jpg`,
-  banner2: `${R2}/banners/banner-2-hd.jpg`,
-  banner3: `${R2}/banners/banner-3-hd.jpg`,
+  banner1: `${R2}/products/kng-rb-120.jpg`,
+  banner2: `${R2}/products/kng-gc.jpg`,
+  banner3: `${R2}/banners/banner-3-workshop.jpg`,
   rb120: `${R2}/products/kng-rb-120.jpg`,
   gc: `${R2}/products/kng-gc.jpg`,
   knn: `${R2}/products/knn6-35.jpg`,

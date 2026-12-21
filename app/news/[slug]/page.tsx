@@ -6,6 +6,7 @@ import { getArticleBySlug, getTenantSiteData } from '@/lib/data-backend'
 import { buildArticleSchema, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
 import { clampSeoText } from '@/lib/seo-host-guard'
 import { adapterConfig, loadEntryRedirect } from '@/lib/site-content/site-content'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: clampSeoText(article.seoTitle || article.title, 65) },
     description: clampSeoText(article.seoDescription || article.excerpt || article.title, 155),
-    alternates: { canonical: `/news/${article.slug}` },
+    alternates: buildLocaleAlternates(`/news/${article.slug}`, 'en'),
     ...(article.seoKeywords?.length ? { keywords: article.seoKeywords } : {}),
   }
 }

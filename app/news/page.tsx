@@ -4,13 +4,14 @@ import { ArrowRight, Newspaper } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { getPublishedArticles } from '@/lib/data-backend'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'News',
   description: 'Company news, engineering updates and industry articles from KNG Precision Pipe Cleaning.',
-  alternates: { canonical: '/news' },
+  alternates: buildLocaleAlternates('/news', 'en'),
 }
 
 export default async function NewsPage() {

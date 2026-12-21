@@ -4,11 +4,12 @@ import { PageHero } from '@/components/page-hero'
 import { InquiryForm } from '@/components/inquiry-form'
 import { COMPANY } from '@/lib/site'
 import { getTenantSiteData } from '@/lib/data-backend'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Contact KNG for sample trial cleaning and quotations. Phone +86 159 6892 7075, email info@kenipipecleaning.com.',
-  alternates: { canonical: '/contact' },
+  alternates: buildLocaleAlternates('/contact', 'en'),
 }
 
 export default async function ContactPage() {

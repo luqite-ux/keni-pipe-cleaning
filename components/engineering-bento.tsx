@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { ArrowRight, Cog, Droplets, FlaskConical } from 'lucide-react'
 import { IMG, LAB, MACHINING } from '@/lib/site'
+import { LAB_ZH, localizePath, MACHINING_ZH, PROCESSES_ZH, UI_TEXT, type Locale } from '@/lib/i18n'
 import { Reveal } from '@/components/reveal'
 import { WhyUsBentoSection } from '@/components/anli-motion/original-why-us-bento'
 
 const card =
   'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_40px_-24px_rgba(217,50,11,0.35)]'
 
-const PROCESSES = [
+const PROCESSES_EN = [
   {
     code: 'FSB',
     title: 'Flexible Shaft Brush',
@@ -37,12 +38,17 @@ const PROCESSES = [
   },
 ]
 
-export function EngineeringBento() {
+export function EngineeringBento({ locale = 'en' }: { locale?: Locale } = {}) {
+  const processes = locale === 'zh' ? PROCESSES_ZH : PROCESSES_EN
+  const machining = locale === 'zh' ? MACHINING_ZH : MACHINING
+  const lab = locale === 'zh' ? LAB_ZH : LAB
+  const t = UI_TEXT[locale]
+
   return (
     <WhyUsBentoSection>
       <div id="sec-why-us-bento" className="flex flex-col gap-6">
         <div className="grid gap-6 md:grid-cols-3">
-          {PROCESSES.map((proc, idx) => (
+          {processes.map((proc, idx) => (
             <Reveal key={proc.code} delay={idx * 80} className={card}>
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                 <img
@@ -62,7 +68,7 @@ export function EngineeringBento() {
                 <h3 className="font-display text-xl font-extrabold text-navy">{proc.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{proc.text}</p>
                 <Link
-                  href={proc.href}
+                  href={localizePath(proc.href, locale)}
                   className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-primary hover:underline"
                 >
                   {proc.cta}
@@ -79,12 +85,12 @@ export function EngineeringBento() {
               <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-primary">
                 <Cog className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="font-display text-xl font-extrabold text-navy">Self-Machined CNC Capacity</h3>
+              <h3 className="font-display text-xl font-extrabold text-navy">{t.cncCapacityTitle}</h3>
               <ul className="flex flex-col gap-1.5 text-sm">
-                {MACHINING.map(([n, q]) => (
-                  <li key={n} className="flex justify-between border-b border-border pb-1.5 last:border-0">
+                {machining.map(([n, q]) => (
+                  <li key={n} className="flex justify-between gap-3 border-b border-border pb-1.5 last:border-0">
                     <span className="text-muted-foreground">{n}</span>
-                    <span className="font-bold text-navy">×{q}</span>
+                    <span className="shrink-0 font-bold text-navy">{locale === 'zh' ? q : `×${q}`}</span>
                   </li>
                 ))}
               </ul>
@@ -95,7 +101,7 @@ export function EngineeringBento() {
             <div className="grid h-full gap-0 sm:grid-cols-[1fr_1.25fr]">
               <img
                 src={IMG.assembly}
-                alt="Assembly bay with control cabinets, tanks and packed components"
+                alt={locale === 'zh' ? '整机装配调试车间与电控组件' : 'Assembly bay with control cabinets, tanks and packed components'}
                 width={800}
                 height={600}
                 loading="lazy"
@@ -105,9 +111,9 @@ export function EngineeringBento() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-primary">
                   <FlaskConical className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-xl font-extrabold text-navy">Laboratory QC Instruments</h3>
+                <h3 className="font-display text-xl font-extrabold text-navy">{t.qcLabTitle}</h3>
                 <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
-                  {LAB.map(([m, d]) => (
+                  {lab.map(([m, d]) => (
                     <li key={m}>
                       <span className="font-bold text-navy">{m}</span>{' '}
                       <span className="text-muted-foreground">{d}</span>
@@ -116,7 +122,7 @@ export function EngineeringBento() {
                 </ul>
                 <p className="mt-auto flex items-center gap-2 pt-2 text-xs text-muted-foreground">
                   <Droplets className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  Every machine: no-load run-in, 0.7–1.0 MPa pressure test, live trial wash.
+                  {t.qcLabFootnote}
                 </p>
               </div>
             </div>

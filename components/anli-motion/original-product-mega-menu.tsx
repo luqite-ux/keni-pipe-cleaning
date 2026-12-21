@@ -3,18 +3,22 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { Product } from '@/lib/types'
+import { localizePath, UI_TEXT, type Locale } from '@/lib/i18n'
 
 export function ProductMegaMenu({
   open,
   products,
+  locale = 'en',
   onMouseEnter,
   onClose,
 }: {
   open: boolean
   products: Product[]
+  locale?: Locale
   onMouseEnter: () => void
   onClose?: () => void
 }) {
+  const t = UI_TEXT[locale]
   return (
     <div
       id="mega-menu"
@@ -29,7 +33,7 @@ export function ProductMegaMenu({
         {products.map((p) => (
           <Link
             key={p.slug}
-            href={`/products/${p.slug}`}
+            href={localizePath(`/products/${p.slug}`, locale)}
             tabIndex={open ? 0 : -1}
             className="group overflow-hidden rounded-lg border border-border bg-white transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
           >
@@ -47,7 +51,7 @@ export function ProductMegaMenu({
               <span className="font-display text-sm font-bold text-navy">{p.code}</span>
               <span className="line-clamp-2 text-xs text-muted-foreground">{p.short}</span>
               <span className="mt-1 text-xs font-semibold text-primary">
-                {p.mode === 'inner' ? 'Inner-wall' : 'Outer-wall'} series
+                {p.mode === 'inner' ? t.innerWallSeries : t.outerWallSeries}
               </span>
             </div>
           </Link>
@@ -57,26 +61,26 @@ export function ProductMegaMenu({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-8 py-3 text-sm">
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href="/products?category=steel-pipe-inner-wall-cleaning-equipment"
+              href={localizePath('/products?category=steel-pipe-inner-wall-cleaning-equipment', locale)}
               tabIndex={open ? 0 : -1}
               className="font-semibold text-navy transition-colors hover:text-primary"
             >
-              Inner-Wall Cleaning
+              {t.innerWallCleaning}
             </Link>
             <Link
-              href="/products?category=steel-pipe-outer-wall-cleaning-equipment"
+              href={localizePath('/products?category=steel-pipe-outer-wall-cleaning-equipment', locale)}
               tabIndex={open ? 0 : -1}
               className="font-semibold text-navy transition-colors hover:text-primary"
             >
-              Outer-Wall Cleaning
+              {t.outerWallCleaning}
             </Link>
           </div>
           <Link
-            href="/products"
+            href={localizePath('/products', locale)}
             tabIndex={open ? 0 : -1}
             className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
           >
-            View all products <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {t.viewAllProducts} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

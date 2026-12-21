@@ -1,14 +1,28 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
+import { localizePath, UI_TEXT, type Locale } from '@/lib/i18n'
 
-export function PageHero({ eyebrow, title, text, crumb }: { eyebrow: string; title: string; text?: string; crumb: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  crumb,
+  locale = 'en',
+}: {
+  eyebrow: string
+  title: string
+  text?: string
+  crumb: string
+  locale?: Locale
+}) {
+  const t = UI_TEXT[locale]
   return (
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="blueprint-grid absolute inset-0 opacity-40" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 lg:px-8 lg:py-20">
-        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-300">
-          <Link href="/" className="hover:text-cyan">
-            Home
+        <nav aria-label={locale === 'zh' ? '面包屑导航' : 'Breadcrumb'} className="mb-5 text-xs text-slate-300">
+          <Link href={localizePath('/', locale)} className="hover:text-cyan">
+            {t.home}
           </Link>
           <span className="mx-2">/</span>
           <span aria-current="page">{crumb}</span>

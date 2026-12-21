@@ -6,6 +6,7 @@ import { getBackendProductBySlug, getBackendProducts, getTenantSiteData } from '
 import { buildB2BProductSchema, buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
 import { clampSeoText } from '@/lib/seo-host-guard'
 import { adapterConfig, loadEntryRedirect } from '@/lib/site-content/site-content'
+import { buildLocaleAlternates } from '@/lib/i18n'
 import { PageHero } from '@/components/page-hero'
 import { AddToQuote, ProductCard } from '@/components/product-card'
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: titleText },
     description: descText,
-    alternates: { canonical: `/products/${p.slug}` },
+    alternates: buildLocaleAlternates(`/products/${p.slug}`, 'en'),
   }
 }
 

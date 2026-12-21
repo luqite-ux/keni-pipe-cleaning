@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useInView } from '@/components/reveal'
-import { KPIS } from '@/lib/site'
+import { KPIS_BY_LOCALE, type Locale } from '@/lib/i18n'
 import { CounterMotionSection } from '@/components/anli-motion/original-counter-motion'
 
 function CountUp({ to, active }: { to: number; active: boolean }) {
@@ -27,13 +27,14 @@ function CountUp({ to, active }: { to: number; active: boolean }) {
   return <>{n}</>
 }
 
-export function KpiBar() {
+export function KpiBar({ locale = 'en' }: { locale?: Locale } = {}) {
   const { ref, seen } = useInView<HTMLDivElement>(0.3)
+  const items = KPIS_BY_LOCALE[locale]
   return (
-    <section id="sec-kpi-strip" aria-label="Key figures" className="bg-navy text-white">
+    <section id="sec-kpi-strip" aria-label={locale === 'zh' ? '核心实力指标' : 'Key figures'} className="bg-navy text-white">
       <CounterMotionSection>
         <div ref={ref} className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 md:grid-cols-5 lg:px-8">
-          {KPIS.map((k) => (
+          {items.map((k) => (
             <div key={k.label} className="relative flex flex-col gap-1 border-b border-white/10 px-2 py-6 md:border-b-0 md:border-l md:px-5 lg:px-6 md:first:border-l-0">
               <p className="whitespace-nowrap font-display text-2xl font-extrabold tabular-nums text-white sm:text-3xl lg:text-[2rem]">
                 <span>{k.prefix}</span>

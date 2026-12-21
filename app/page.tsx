@@ -18,11 +18,16 @@ import { COMPANY, INDUSTRIES } from '@/lib/site'
 import { getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
 import { getSiteContent, siteContentMetadata } from '@/lib/site-content/site-content'
 import { findModule, readText, typoStyle } from '@/lib/site-content/display'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const revalidate = 60
 
 export async function generateMetadata() {
-  return siteContentMetadata('/', 'en')
+  const base = await siteContentMetadata('/', 'en')
+  return {
+    ...base,
+    alternates: buildLocaleAlternates('/', 'en'),
+  }
 }
 
 export default async function HomePage() {

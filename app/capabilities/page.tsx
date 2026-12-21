@@ -3,11 +3,12 @@ import { PageHero } from '@/components/page-hero'
 import { EngineeringBento } from '@/components/engineering-bento'
 import { FacilityChapters } from '@/components/facility-chapters'
 import { LAB, MACHINING } from '@/lib/site'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'Capabilities',
   description: 'In-house CNC machining, QC laboratory instruments and pre-shipment testing at the KNG plant in Ningbo.',
-  alternates: { canonical: '/capabilities' },
+  alternates: buildLocaleAlternates('/capabilities', 'en'),
 }
 
 export default function CapabilitiesPage() {

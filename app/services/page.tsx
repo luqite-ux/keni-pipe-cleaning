@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { WorkflowSteps } from '@/components/workflow-steps'
+import { buildLocaleAlternates } from '@/lib/i18n'
 
 export const metadata: Metadata = {
   title: 'Services',
   description: 'Sample tube trial cleaning, production line integration, and ongoing spare parts and maintenance support from KNG.',
-  alternates: { canonical: '/services' },
+  alternates: buildLocaleAlternates('/services', 'en'),
 }
 
 const SERVICES = [

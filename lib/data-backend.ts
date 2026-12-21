@@ -238,7 +238,13 @@ export const getBackendProducts = unstable_cache(
     return data.map((row) => {
       const slug = String(row.slug)
       const extra = (row.extra_data && typeof row.extra_data === 'object' ? row.extra_data : {}) as Record<string, unknown>
-      const specsRaw = (row.specs && typeof row.specs === 'object' ? row.specs : {}) as Record<string, unknown>
+      const specsI18n = (extra.specs_i18n && typeof extra.specs_i18n === 'object' ? extra.specs_i18n : null) as Record<
+        string,
+        Record<string, unknown>
+      > | null
+      const specsRaw =
+        (specsI18n?.[locale] && typeof specsI18n[locale] === 'object' ? specsI18n[locale] : null) ||
+        (row.specs && typeof row.specs === 'object' ? (row.specs as Record<string, unknown>) : {})
       const specs: [string, string][] = Object.entries(specsRaw).map(([k, v]) => [String(k), String(v ?? '')])
       const boreRaw = Array.isArray(extra.bore) && extra.bore.length === 2 ? extra.bore : [6, 120]
       const bore: [number, number] = [Number(boreRaw[0]) || 6, Number(boreRaw[1]) || 120]
@@ -264,16 +270,33 @@ export const getBackendProducts = unstable_cache(
         string,
         unknown
       > | null
+      const tagsI18n = (extra.tags_i18n && typeof extra.tags_i18n === 'object' ? extra.tags_i18n : null) as Record<
+        string,
+        unknown
+      > | null
+      const variantsI18n = (extra.variants_i18n && typeof extra.variants_i18n === 'object' ? extra.variants_i18n : null) as Record<
+        string,
+        Array<{ code?: string; note?: string }>
+      > | null
+      const resolvedVariants =
+        (Array.isArray(variantsI18n?.[locale]) ? variantsI18n[locale] : null) ||
+        (Array.isArray(extra.variants) ? (extra.variants as Array<{ code?: string; note?: string }>) : null)
+      const categoryLabel =
+        locale === 'zh'
+          ? mode === 'outer'
+            ? '钢管外壁清洗设备'
+            : '钢管内壁清洗设备'
+          : String(row.category || 'Steel Pipe Inner-Wall Cleaning Equipment')
 
       return {
         slug,
         code: String(row.model || slug.toUpperCase()),
         name: pickI18nText(row.name_i18n as Record<string, unknown>, locale, 'en', String(row.name_en || row.name)),
         short: shortDesc,
-        category: String(row.category || 'Steel Pipe Inner-Wall Cleaning Equipment'),
+        category: categoryLabel,
         categorySlug: String(row.category_slug || (mode === 'outer' ? 'outer-wall-cleaning' : 'inner-wall-cleaning')),
         image: typeof row.image_url === 'string' && row.image_url.trim() ? row.image_url.trim() : '',
-        tags: Array.isArray(extra.tags) ? extra.tags.map(String) : [],
+        tags: pickI18nArray(tagsI18n, locale, 'en', Array.isArray(extra.tags) ? extra.tags.map(String) : []),
         summary: summaryPlain || shortDesc,
         features: pickI18nArray(
           row.features_i18n as Record<string, unknown>,
@@ -295,8 +318,8 @@ export const getBackendProducts = unstable_cache(
           Array.isArray(row.advantages) ? row.advantages.map(String) : [],
         ),
         patents: Array.isArray(extra.patents) ? extra.patents.map(String) : undefined,
-        variants: Array.isArray(extra.variants)
-          ? (extra.variants as Array<{ code?: string; note?: string }>).map((v) => ({
+        variants: resolvedVariants
+          ? resolvedVariants.map((v) => ({
               code: String(v.code || ''),
               note: String(v.note || ''),
             }))
