@@ -88,13 +88,13 @@ export function SiteHeader({
       </div>
 
       <div className="border-b border-border bg-white/95 backdrop-blur" onMouseLeave={closeMega}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 lg:px-8">
           <Link
             href={localizePath('/', locale)}
             aria-label={locale === 'zh' ? '宁波科尼管洁净科技有限公司首页' : 'KENI TUBE — Ningbo Keni Pipe Cleaning Technology, home'}
-            className="shrink-0"
+            className="min-w-0 shrink-0"
           >
-            <img src={IMG.logoDark} alt="KENI TUBE" width={200} height={40} loading="eager" className="h-9 w-auto object-contain sm:h-10" />
+            <img src={IMG.logoDark} alt="KENI TUBE" width={200} height={40} loading="eager" className="h-7 w-auto object-contain sm:h-10" />
           </Link>
 
           <nav aria-label={locale === 'zh' ? '主导航' : 'Primary'} className="hidden items-center gap-0.5 xl:flex">
@@ -135,24 +135,24 @@ export function SiteHeader({
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               role="group"
               aria-label={locale === 'zh' ? '切换语言' : 'Language switcher'}
-              className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-md border border-border bg-white p-0.5 text-xs font-semibold"
+              className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-md border border-border bg-white p-0.5 text-xs font-semibold sm:h-10"
             >
               <Globe className="mx-1.5 hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block" aria-hidden="true" />
               <Link
                 href={enHref}
                 aria-current={locale === 'en' ? 'true' : undefined}
-                className={`shrink-0 whitespace-nowrap rounded px-2 py-1.5 transition-colors ${locale === 'en' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
+                className={`shrink-0 whitespace-nowrap rounded px-1.5 py-1 transition-colors sm:px-2 sm:py-1.5 ${locale === 'en' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
               >
                 EN
               </Link>
               <Link
                 href={zhHref}
                 aria-current={locale === 'zh' ? 'true' : undefined}
-                className={`shrink-0 whitespace-nowrap rounded px-2 py-1.5 transition-colors ${locale === 'zh' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
+                className={`shrink-0 whitespace-nowrap rounded px-1.5 py-1 transition-colors sm:px-2 sm:py-1.5 ${locale === 'zh' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
               >
                 中文
               </Link>
@@ -161,7 +161,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="relative inline-flex h-10 items-center gap-2 rounded-md bg-primary px-3.5 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="relative inline-flex h-9 items-center gap-2 rounded-md bg-primary px-2.5 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-10 sm:px-3.5"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{t.quoteBasket}</span>
@@ -176,7 +176,7 @@ export function SiteHeader({
               type="button"
               onClick={() => setMobile(true)}
               aria-label={t.openMenu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-navy xl:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-navy sm:h-10 sm:w-10 xl:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
