@@ -139,20 +139,20 @@ export function SiteHeader({
             <div
               role="group"
               aria-label={locale === 'zh' ? '切换语言' : 'Language switcher'}
-              className="inline-flex h-10 items-center rounded-md border border-border bg-white p-0.5 text-xs font-semibold"
+              className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-md border border-border bg-white p-0.5 text-xs font-semibold"
             >
-              <Globe className="mx-1.5 hidden h-3.5 w-3.5 text-muted-foreground sm:block" aria-hidden="true" />
+              <Globe className="mx-1.5 hidden h-3.5 w-3.5 shrink-0 text-muted-foreground sm:block" aria-hidden="true" />
               <Link
                 href={enHref}
                 aria-current={locale === 'en' ? 'true' : undefined}
-                className={`rounded px-2 py-1.5 transition-colors ${locale === 'en' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
+                className={`shrink-0 whitespace-nowrap rounded px-2 py-1.5 transition-colors ${locale === 'en' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
               >
                 EN
               </Link>
               <Link
                 href={zhHref}
                 aria-current={locale === 'zh' ? 'true' : undefined}
-                className={`rounded px-2 py-1.5 transition-colors ${locale === 'zh' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
+                className={`shrink-0 whitespace-nowrap rounded px-2 py-1.5 transition-colors ${locale === 'zh' ? 'bg-navy text-white' : 'text-navy hover:text-primary'}`}
               >
                 中文
               </Link>
